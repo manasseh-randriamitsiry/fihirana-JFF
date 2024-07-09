@@ -74,7 +74,8 @@ class SplashScreen0State extends State<SplashScreen0>
 
     // Navigate based on the last route or whether it is the first use
     if (isFirstUse) {
-      Get.offAll(() => const SplashScreen1());
+      Get.offAll(() => const SplashScreen1(),
+          transition: Transition.rightToLeft);
     } else if (lastRoute != null) {
       Get.offAllNamed(lastRoute);
     } else {
@@ -84,6 +85,8 @@ class SplashScreen0State extends State<SplashScreen0>
 
   @override
   Widget build(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
     return Scaffold(
       body: SizedBox(
         width: double.infinity,
@@ -106,8 +109,8 @@ class SplashScreen0State extends State<SplashScreen0>
                     turns: _controller,
                     child: Image.asset(
                       'assets/images/img_1.png',
-                      width: 200,
-                      height: 200,
+                      width: screenWidth / 4,
+                      height: screenHeight / 7,
                     )),
               ),
             ),
