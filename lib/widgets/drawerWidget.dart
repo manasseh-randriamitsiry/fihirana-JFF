@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:permah_flutter/screen/accueil/accueil_screen.dart';
 import 'package:permah_flutter/services/api_service.dart';
 
 import '../controller/auth_controller.dart';
@@ -17,7 +16,7 @@ class _DrawerScreenState extends State<DrawerScreen> {
   final AuthController _authController = Get.put(AuthController());
   final ApiService apiService = Get.put(ApiService());
   final ThemeController _themeController = Get.put(ThemeController());
-  String _username = "Loading...";
+  String _username = "Anonymous";
 
   @override
   void initState() {
@@ -50,14 +49,14 @@ class _DrawerScreenState extends State<DrawerScreen> {
               _username,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+                color: Colors.white,
               ),
             ),
             accountEmail: Text(
               'this_is_you_email@gmail.com',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+                color: Colors.white,
               ),
             ),
             decoration: const BoxDecoration(color: Colors.transparent),
@@ -67,28 +66,13 @@ class _DrawerScreenState extends State<DrawerScreen> {
           ),
           ListTile(
             leading: Icon(
-              Icons.search,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-            ),
-            title: Text(
-              'Explorer',
-              style: TextStyle(
-                color: Theme.of(context).textTheme.bodyLarge?.color,
-              ),
-            ),
-            onTap: () {
-              Get.to(AccueilScreen());
-            },
-          ),
-          ListTile(
-            leading: Icon(
               Icons.brightness_6,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
+              color: Colors.white,
             ),
             title: Text(
               'Change Theme',
               style: TextStyle(
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+                color: Colors.white,
               ),
             ),
             onTap: () {
@@ -98,12 +82,12 @@ class _DrawerScreenState extends State<DrawerScreen> {
           ListTile(
             leading: Icon(
               Icons.power_settings_new,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
+              color: Colors.white,
             ),
             title: Text(
               'Logout',
               style: TextStyle(
-                color: Theme.of(context).textTheme.bodyLarge?.color,
+                color: Colors.white,
               ),
             ),
             onTap: () {
