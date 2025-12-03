@@ -1,8 +1,8 @@
 import 'package:fihirana/features/recording/domain/entities/user_recording.dart';
 
-/// Abstract interface for recording service operations
+/// Abstract interface for recording repository operations
 /// This allows for dependency injection and better testability
-abstract class IRecordingService {
+abstract class RecordingRepository {
   /// Observable list of user recordings
   List<UserRecording> get recordings;
   
@@ -76,4 +76,11 @@ abstract class IRecordingService {
   Future<void> deleteLocalRecording(String id);
   Future<void> deleteLocalRecordingPermanently(String id);
   Future<void> refreshPublicUrls();
+  
+  /// Public recording management methods
+  Future<bool> publishRecording(UserRecording recording);
+  Future<void> unpublishRecording(String recordingId);
+  
+  /// Drive sync methods
+  Future<void> syncFromDrive({bool force = false});
 }
