@@ -4,6 +4,7 @@ import 'package:audio_service/audio_service.dart' as media;
 import 'package:get/get.dart';
 import 'package:just_audio/just_audio.dart' as just_audio;
 
+import 'package:fihirana/core/utils/home_widget_service.dart';
 import 'package:fihirana/features/hymn/domain/entities/hymn.dart';
 import 'audio_service.dart' as app_audio;
 
@@ -66,6 +67,7 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
     if (hymn == null || _audioService.currentPlayingHymnId.isEmpty) {
       _lastMediaItem = null;
       mediaItem.add(null);
+      unawaited(HomeWidgetService.syncNowPlaying(_audioService));
       return;
     }
 
@@ -77,6 +79,7 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
 
     _lastMediaItem = item;
     mediaItem.add(item);
+    unawaited(HomeWidgetService.syncNowPlaying(_audioService));
   }
 
   void _publishPlaybackState(just_audio.PlayerState state) {
@@ -129,6 +132,7 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
             : null,
       ),
     );
+    unawaited(HomeWidgetService.syncNowPlaying(_audioService));
   }
 
   media.AudioProcessingState _toProcessingState(

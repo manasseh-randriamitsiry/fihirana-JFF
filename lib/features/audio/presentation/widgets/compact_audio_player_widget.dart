@@ -10,6 +10,7 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_sheet.dart';
 import 'progress_slider.dart';
 
@@ -338,16 +339,14 @@ class _CompactAudioPlayerWidgetState extends State<CompactAudioPlayerWidget> {
                       ],
                     ),
                   ),
-                  IconButton(
+                  AppIconButton(
+                    icon: Icons.close_rounded,
+                    iconSize: AppScale.iconLg,
+                    size: AppScale.hitTarget,
+                    haptic: false,
                     tooltip:
                         MaterialLocalizations.of(context).closeButtonTooltip,
                     onPressed: () => Navigator.pop(context),
-                    icon:
-                        const Icon(Icons.close_rounded, size: AppScale.iconLg),
-                    color: s.ink,
-                    constraints: const BoxConstraints(
-                        minWidth: AppScale.hitTarget,
-                        minHeight: AppScale.hitTarget),
                   ),
                 ],
               ),
@@ -375,49 +374,34 @@ class _CompactAudioPlayerWidgetState extends State<CompactAudioPlayerWidget> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      IconButton(
+                      AppIconButton(
+                        icon: Icons.skip_previous_rounded,
+                        iconSize: AppScale.iconLg,
+                        size: AppScale.hitTarget,
+                        haptic: false,
                         tooltip: l10n.previous,
                         onPressed: _playPrevious,
-                        icon: const Icon(Icons.skip_previous_rounded,
-                            size: AppScale.iconLg),
-                        color: s.ink,
-                        constraints: const BoxConstraints(
-                            minWidth: AppScale.hitTarget,
-                            minHeight: AppScale.hitTarget),
                       ),
                       const SizedBox(width: AppScale.space16),
-                      FilledButton(
+                      AppIconButton(
+                        icon: _isPlaying
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        iconSize: AppScale.space24,
+                        size: AppScale.space64,
+                        filled: true,
+                        isLoading: _isLoading,
+                        haptic: false,
                         onPressed: _togglePlayPause,
-                        style: FilledButton.styleFrom(
-                          minimumSize:
-                              const Size(AppScale.space64, AppScale.space64),
-                          shape: const CircleBorder(),
-                          padding: EdgeInsets.zero,
-                        ),
-                        child: _isLoading
-                            ? const SizedBox(
-                                width: AppScale.iconLg,
-                                height: AppScale.iconLg,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : Icon(
-                                _isPlaying
-                                    ? Icons.pause_rounded
-                                    : Icons.play_arrow_rounded,
-                                size: AppScale.space24,
-                              ),
                       ),
                       const SizedBox(width: AppScale.space16),
-                      IconButton(
+                      AppIconButton(
+                        icon: Icons.skip_next_rounded,
+                        iconSize: AppScale.iconLg,
+                        size: AppScale.hitTarget,
+                        haptic: false,
                         tooltip: l10n.next,
                         onPressed: _playNext,
-                        icon: const Icon(Icons.skip_next_rounded,
-                            size: AppScale.iconLg),
-                        color: s.ink,
-                        constraints: const BoxConstraints(
-                            minWidth: AppScale.hitTarget,
-                            minHeight: AppScale.hitTarget),
                       ),
                     ],
                   ),

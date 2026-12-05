@@ -15,6 +15,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'dart:async';
 import 'package:fihirana/app/theme/color_controller.dart';
+import 'package:fihirana/core/utils/home_widget_service.dart';
+import 'package:fihirana/features/daily_verse/data/services/daily_verse_service.dart';
 import 'package:fihirana/core/security/security_service.dart';
 import 'package:fihirana/core/navigation/shell_controller.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
@@ -124,6 +126,15 @@ class _AppBootstrapState extends State<AppBootstrap>
       // Step 3: Initialize App with Comprehensive Progress Tracking (30% -> 90%)
       await InitService.initializeApp();
 
+      // Widget taps are handled from here on: the player tap can arrive with
+      // the intent that started this launch.
+      HomeWidgetService.init();
+
+      // The daily verse home screen widget needs today's verse even on a
+      // launch that never opens the verse screen, so resolve it off the
+      // critical path once the corpus is ready.
+      unawaited(_syncDailyVerseWidget());
+
       if (!mounted) return;
       setState(() {
         _progress = 0.9;
@@ -198,6 +209,16 @@ class _AppBootstrapState extends State<AppBootstrap>
     }
   }
 
+  Future<void> _syncDailyVerseWidget() async {
+    try {
+      await DailyVerseService().getVerseOfTheDay();
+    } catch (e) {
+      if (kDebugMode) {
+        print('Could not prepare the daily verse widget: $e');
+      }
+    }
+  }
+
   void _launchApp(SharedPreferences prefs) {
     runApp(
       Phoenix(
@@ -240,11 +261,20 @@ class _AppBootstrapState extends State<AppBootstrap>
                         size: 48, color: colorScheme.error),
                     const SizedBox(height: AppScale.space16),
                     Text(
-                      'Something went wrong while starting the app.',
+                      'Fihirana could not finish starting.',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: AppScale.space8),
+                    Text(
+                      'Your hymns and the Bible are stored on this phone. Try '
+                      'again, or continue and keep reading offline.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: AppScale.space8),
+                    // The raw message stays, quietly, for whoever has to report
+                    // it; it is not the thing the reader needs first.
                     Text(
                       _bootError!,
                       textAlign: TextAlign.center,

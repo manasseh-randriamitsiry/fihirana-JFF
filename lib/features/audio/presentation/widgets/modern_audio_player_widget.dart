@@ -8,6 +8,7 @@ import 'package:fihirana/features/audio/presentation/widgets/audio_cue.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'player_top_bar.dart';
 import 'album_art_card.dart';
 import 'song_info_section.dart';
@@ -347,9 +348,10 @@ class _ModernAudioPlayerWidgetState extends State<ModernAudioPlayerWidget> {
   }
 
   void _showPlaylist(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
+      sheetAnimationStyle: appSheetAnimationStyle,
       builder: (context) {
         return PlaylistBottomSheet(
           playlist: widget.playlist,
