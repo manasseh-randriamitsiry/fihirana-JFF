@@ -10,6 +10,7 @@ import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_theme.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_sheet.dart';
 import 'package:fihirana/core/design_system/components/app_state_view.dart';
 import 'package:fihirana/features/announcement/domain/entities/announcement.dart';
@@ -496,8 +497,7 @@ void main() {
               verses: const [
                 BibleShareVerseLine(
                     number: 4,
-                    text:
-                        'Fitiavana maharioka, fitiavana eza fanina,'),
+                    text: 'Fitiavana maharioka, fitiavana eza fanina,'),
                 BibleShareVerseLine(
                     number: 5,
                     text: 'tsy mialahelitra, tsy mihevi-panambanianina,'),
@@ -575,6 +575,92 @@ void main() {
                               'Mankasitraka ny fanamboarana an\'i Fihirana'),
                     ],
                   ),
+                ),
+              ],
+            ),
+          ));
+    });
+    testWidgets('the touch controls', (tester) async {
+      await frame(
+          tester,
+          'controls',
+          Scaffold(
+            appBar: AppBar(
+              leading: const AppBackButton(),
+              title: const Text('Fihirana'),
+              actions: [
+                AppIconButton(
+                    icon: Icons.search_rounded,
+                    tooltip: 'Search',
+                    onPressed: () {}),
+                AppIconButton(
+                    icon: Icons.more_horiz_rounded,
+                    tooltip: 'More',
+                    onPressed: () {}),
+              ],
+            ),
+            body: ListView(
+              padding: const EdgeInsets.all(AppScale.gutter),
+              children: [
+                AppButton(label: 'Hanomboka', onPressed: () {}),
+                const SizedBox(height: AppScale.space12),
+                AppButton(
+                    label: 'Hira rehetra',
+                    icon: Icons.queue_music_rounded,
+                    tone: AppButtonTone.tinted,
+                    expanded: true,
+                    onPressed: () {}),
+                const SizedBox(height: AppScale.space12),
+                AppButton(
+                    label: 'Ampidiro',
+                    icon: Icons.file_download_outlined,
+                    tone: AppButtonTone.gray,
+                    expanded: true,
+                    onPressed: () {}),
+                const SizedBox(height: AppScale.space12),
+                const AppButton(
+                    label: 'Mbola tsy azo', expanded: true, onPressed: null),
+                const SizedBox(height: AppScale.space24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    AppIconButton(
+                        icon: Icons.skip_previous_rounded,
+                        tooltip: 'Previous',
+                        onPressed: () {}),
+                    AppIconButton(
+                        icon: Icons.pause_rounded,
+                        size: AppScale.buttonHero,
+                        iconSize: AppScale.iconLg * 1.5,
+                        filled: true,
+                        onPressed: () {}),
+                    AppIconButton(
+                        icon: Icons.skip_next_rounded,
+                        tooltip: 'Next',
+                        onPressed: () {}),
+                  ],
+                ),
+                const SizedBox(height: AppScale.space24),
+                Wrap(
+                  spacing: AppScale.space8,
+                  runSpacing: AppScale.space8,
+                  children: [
+                    AppButton(
+                        label: 'Fafao',
+                        tone: AppButtonTone.destructive,
+                        size: AppButtonSize.small,
+                        onPressed: () {}),
+                    AppButton(
+                        label: 'Hanafoana',
+                        tone: AppButtonTone.plain,
+                        size: AppButtonSize.small,
+                        onPressed: () {}),
+                    AppButton(
+                        label: 'Fanampiny',
+                        tone: AppButtonTone.outlined,
+                        size: AppButtonSize.small,
+                        onPressed: () {}),
+                  ],
                 ),
               ],
             ),

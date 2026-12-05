@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:fihirana/app/theme/font_controller.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
 import 'package:fihirana/core/design_system/components/app_sheet.dart';
@@ -187,10 +188,11 @@ class _BibleShareComposerScreenState extends State<BibleShareComposerScreen> {
               AppScale.space12),
           child: Row(
             children: [
-              IconButton(
+              AppIconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.close_rounded),
+                icon: Icons.close_rounded,
                 tooltip: l10n.close,
+                haptic: false,
               ),
               const SizedBox(width: AppScale.space4),
               Expanded(

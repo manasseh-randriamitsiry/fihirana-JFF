@@ -10,6 +10,7 @@ import 'package:fihirana/features/announcement/presentation/widgets/announcement
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/navigation/context_aware_fab.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class AnnouncementScreen extends StatefulWidget {
   const AnnouncementScreen({super.key});
@@ -232,10 +233,10 @@ class _AnnouncementScreenState extends State<AnnouncementScreen> {
     final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
+        leading: AppIconButton(
           tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
           onPressed: Get.find<ShellController>().toggleDrawer,
-          icon: const Icon(Icons.menu_rounded),
+          icon: Icons.menu_rounded,
         ),
         title: const Text('Annonces'),
       ),

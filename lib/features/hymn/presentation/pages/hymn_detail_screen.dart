@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/features/bible/data/services/note_service.dart';
 import 'edit_hymn_screen.dart';
 import 'package:fihirana/features/hymn/data/services/hymn_service.dart';
@@ -549,7 +550,7 @@ class _HymnDetailScreenState extends State<HymnDetailScreen>
   void _showNoteEditor({Note? note}) {
     if (!isUserAuthenticated()) return;
 
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       builder: (BuildContext context) {
@@ -620,10 +621,10 @@ class _HymnDetailScreenState extends State<HymnDetailScreen>
   void _showAudioPlayerDialog() {
     if (_hymn == null) return;
 
-    showModalBottomSheet(
+    // The now-playing sheet uses the app's sheet motion, so it rises and
+    // settles like every other sheet in the app.
+    showAppSheet(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       builder: (context) => CompactAudioPlayerWidget(
         hymn: _hymn!,
         playlist: _allHymns,
@@ -664,7 +665,7 @@ class _HymnDetailScreenState extends State<HymnDetailScreen>
   void _showAddToPlaylistDialog() {
     if (_hymn == null) return;
 
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

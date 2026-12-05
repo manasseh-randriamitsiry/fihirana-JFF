@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class BibleVerseSelectionSheet extends StatefulWidget {
   final String bookName;
@@ -230,12 +231,11 @@ class _BibleVerseSelectionSheetState extends State<BibleVerseSelectionSheet> {
                   ],
                 ),
               ),
-              IconButton(
+              AppIconButton(
                 onPressed: () => Navigator.of(context).pop(),
-                icon: Icon(
-                  Icons.close_rounded,
-                  color: textColor.withValues(alpha: 0.5),
-                ),
+                icon: Icons.close_rounded,
+                foregroundColor: textColor.withValues(alpha: 0.5),
+                haptic: false,
               ),
             ],
           ),
@@ -469,13 +469,12 @@ class _BibleVerseSelectionSheetState extends State<BibleVerseSelectionSheet> {
           ),
           child: Row(
             children: [
-              IconButton(
+              AppIconButton(
                 onPressed: onDecrement,
-                icon: const Icon(Icons.remove_rounded),
-                color: accentColor,
+                icon: Icons.remove_rounded,
+                foregroundColor: accentColor,
                 iconSize: 20,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                padding: EdgeInsets.zero,
+                size: AppScale.controlDense,
               ),
               Container(
                 constraints: const BoxConstraints(minWidth: 36),
@@ -491,13 +490,12 @@ class _BibleVerseSelectionSheetState extends State<BibleVerseSelectionSheet> {
                   ),
                 ),
               ),
-              IconButton(
+              AppIconButton(
                 onPressed: onIncrement,
-                icon: const Icon(Icons.add_rounded),
-                color: accentColor,
+                icon: Icons.add_rounded,
+                foregroundColor: accentColor,
                 iconSize: 20,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                padding: EdgeInsets.zero,
+                size: AppScale.controlDense,
               ),
             ],
           ),

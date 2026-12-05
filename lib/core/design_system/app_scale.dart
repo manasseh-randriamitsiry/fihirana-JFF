@@ -50,6 +50,11 @@ class AppScale {
   static const double control = 40;
   static const double hitTarget = 44;
   static const double button = 48;
+  static const double buttonSmall = 36;
+  static const double buttonLarge = 56;
+
+  // The transport control of a player: big enough to find without looking.
+  static const double buttonHero = 72;
   static const double field = 44;
 
   // Two controls that a finger can hit must never touch: this is the narrowest
@@ -77,9 +82,44 @@ class AppScale {
   static const Duration durMicro = Duration(milliseconds: 120);
   static const Duration durShort = Duration(milliseconds: 220);
   static const Duration durLong = Duration(milliseconds: 420);
+
+  // A control that is pressed dips at once and springs back on release. The
+  // release curve overshoots slightly, which is what makes it read as a spring
+  // rather than as the same ease played backwards.
+  static const Duration durPress = Duration(milliseconds: 110);
+  static const Duration durSpring = Duration(milliseconds: 380);
+  static const Duration durSheet = Duration(milliseconds: 320);
+  static const Duration durPage = Duration(milliseconds: 360);
+  static const double pressScale = 0.96;
+
+  // A small target gathers a little more without looking like it jumped.
+  static const double pressScaleSmall = 0.92;
+
+  // A pointer resting on a control lifts it a hair, the way a Mac does. Touch
+  // has no hover, so the same code is inert on a phone.
+  static const double hoverScale = 1.015;
+  static const Duration durHover = Duration(milliseconds: 140);
+
+  // How much of its own ink a control takes on while a pointer or a finger
+  // rests on it: enough to read, never a ripple.
+  static const double pressTint = 0.14;
+
+  // A glyph and its opposite (play/pause, on/off) crossfade and scale rather
+  // than snap. The incoming glyph starts a little small, so the swap reads as
+  // one object replacing another rather than as two crossing fades.
+  static const Duration durSwap = Duration(milliseconds: 180);
+  static const double glyphSwapScale = 0.7;
+
+  // A label and its spinner are the same content in two states, so they swap
+  // with a shallower gather than two opposite glyphs.
+  static const double contentSwapScale = 0.94;
+
   static const Curve easeOut = Cubic(0.16, 1, 0.3, 1);
   static const Curve easeIn = Cubic(0.7, 0, 0.84, 0);
   static const Curve easeInOut = Cubic(0.65, 0, 0.35, 1);
+  static const Curve easeSpring = Cubic(0.34, 1.56, 0.64, 1);
+  // The iOS sheet curve: quick to leave the edge, slow to settle.
+  static const Curve easeIos = Cubic(0.32, 0.72, 0, 1);
 
   // Numerals that compare are tabular; these are the only mono sizes.
   static const double figureSm = 13;

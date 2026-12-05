@@ -1,0 +1,49 @@
+{
+	"cmake" : 
+	{
+		"generator" : 
+		{
+			"multiConfig" : false,
+			"name" : "Unix Makefiles"
+		},
+		"paths" : 
+		{
+			"cmake" : "/opt/homebrew/bin/cmake",
+			"cpack" : "/opt/homebrew/bin/cpack",
+			"ctest" : "/opt/homebrew/bin/ctest",
+			"root" : "/opt/homebrew/share/cmake"
+		},
+		"version" : 
+		{
+			"isDirty" : false,
+			"major" : 4,
+			"minor" : 5,
+			"patch" : 0,
+			"string" : "4.5.0",
+			"suffix" : ""
+		}
+	},
+	"objects" : [],
+	"reply" : 
+	{
+		"client-openidea" : 
+		{
+			"cache-v2" : 
+			{
+				"error" : "no buildsystem generated"
+			},
+			"cmakeFiles-v1" : 
+			{
+				"error" : "no buildsystem generated"
+			},
+			"codemodel-v2" : 
+			{
+				"error" : "no buildsystem generated"
+			},
+			"toolchains-v1" : 
+			{
+				"error" : "no buildsystem generated"
+			}
+		}
+	}
+}

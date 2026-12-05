@@ -160,7 +160,6 @@ class _HymnSearchPopupState extends State<HymnSearchPopup> {
                           color: onSurfaceColor.withValues(alpha: 0.5),
                         ),
                         border: InputBorder.none,
-                        isDense: true,
                         contentPadding: const EdgeInsets.symmetric(
                             vertical: AppScale.space12),
                       ),

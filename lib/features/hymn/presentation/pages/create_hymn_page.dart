@@ -14,6 +14,7 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/constants/app_dimensions.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class CreateHymnPage extends StatefulWidget {
   const CreateHymnPage({super.key});
@@ -164,9 +165,10 @@ class CreateHymnPageState extends State<CreateHymnPage> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    IconButton(
+                    AppIconButton(
+                      icon: Icons.close,
+                      haptic: false,
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close),
                     ),
                   ],
                 ),
@@ -204,11 +206,7 @@ class CreateHymnPageState extends State<CreateHymnPage> {
 
       return AppPageScaffold(
         title: l10n.createHymn,
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
-          onPressed: Get.back,
-        ),
+        leading: AppBackButton(onPressed: Get.back),
         body: AppEmptyState(
           icon: Icons.lock_outline_rounded,
           title: l10n.createHymn,
@@ -449,13 +447,11 @@ class CreateHymnPageState extends State<CreateHymnPage> {
                             ),
                           ),
                           if (_hasAudio)
-                            IconButton(
+                            AppIconButton(
                               onPressed: _showAudioPlayerDialog,
-                              icon: Icon(
-                                Icons.play_circle_outline,
-                                color: colors.primary,
-                                size: 28,
-                              ),
+                              icon: Icons.play_circle_outline,
+                              iconSize: 28,
+                              foregroundColor: colors.primary,
                               tooltip: l10n.playAudio,
                             ),
                         ],

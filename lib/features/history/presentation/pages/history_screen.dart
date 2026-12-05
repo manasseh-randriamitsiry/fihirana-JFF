@@ -10,6 +10,7 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_state_view.dart';
 
 class HistoryScreen extends StatefulWidget {
@@ -48,9 +49,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (_isLoading || historyController == null) {
       return AppPageScaffold(
         title: l10n.history,
-        leading: IconButton(
+        leading: AppIconButton(
           tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-          icon: const Icon(Icons.menu_rounded),
+          icon: Icons.menu_rounded,
           onPressed: Get.find<ShellController>().toggleDrawer,
         ),
         body: const AppRegisterSkeleton(),
@@ -66,27 +67,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ? context.translate(
                 (l) => l.selectedItems(controller.selectedItems.length))
             : l10n.history,
-        leading: IconButton(
+        leading: AppIconButton(
           tooltip: isSelectionMode
               ? MaterialLocalizations.of(context).closeButtonTooltip
               : MaterialLocalizations.of(context).openAppDrawerTooltip,
-          icon:
-              Icon(isSelectionMode ? Icons.close_rounded : Icons.menu_rounded),
+          icon: isSelectionMode ? Icons.close_rounded : Icons.menu_rounded,
           onPressed: isSelectionMode
               ? controller.toggleSelectionMode
               : Get.find<ShellController>().toggleDrawer,
         ),
         actions: [
           if (isSelectionMode)
-            IconButton(
+            AppIconButton(
               tooltip: context.translate((l) => l.delete),
-              icon: Icon(Icons.delete_outline_rounded, color: colors.error),
+              icon: Icons.delete_outline_rounded,
+              foregroundColor: colors.error,
               onPressed: () => _showDeleteSelectedDialog(context),
             )
           else if (controller.userHistory.isNotEmpty)
-            IconButton(
+            AppIconButton(
               tooltip: context.translate((l) => l.clearAllHistory),
-              icon: const Icon(Icons.delete_outline_rounded),
+              icon: Icons.delete_outline_rounded,
               onPressed: () => _showClearHistoryDialog(context),
             ),
         ],

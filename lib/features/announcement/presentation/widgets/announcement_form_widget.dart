@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class AnnouncementFormWidget extends StatefulWidget {
   final String title;
@@ -148,11 +149,16 @@ class _AnnouncementFormWidgetState extends State<AnnouncementFormWidget> {
           ),
         ),
         actions: [
-          TextButton(
+          AppButton(
+            label: l10n.cancel2,
+            tone: AppButtonTone.plain,
+            size: AppButtonSize.small,
             onPressed: () => Navigator.pop(context),
-            child: Text(l10n.cancel2),
           ),
-          FilledButton(
+          AppButton(
+            label: widget.submitButtonText,
+            tone: AppButtonTone.filled,
+            size: AppButtonSize.small,
             onPressed: () {
               if (_titleController.text.trim().isEmpty ||
                   _messageController.text.trim().isEmpty) {
@@ -164,7 +170,6 @@ class _AnnouncementFormWidgetState extends State<AnnouncementFormWidget> {
               widget.onSubmit();
               Navigator.pop(context);
             },
-            child: Text(widget.submitButtonText),
           ),
         ],
       ),
