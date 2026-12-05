@@ -43,7 +43,9 @@ jobs:
         uses: actions/setup-java@v3
         with:
           distribution: 'zulu'
-          java-version: '17'
+          # The lint bundled with AGP calls JDK 21 APIs (List.removeLast) while
+          # analysing plugins, so a 17 runner crashes lintVitalAnalyzeRelease.
+          java-version: '21'
 
       # ----------------------
       # Cache Gradle dependencies
