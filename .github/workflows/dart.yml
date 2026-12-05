@@ -34,6 +34,8 @@ jobs:
           distribution: 'zulu'
           # AGP 9.3 lint links against JDK 21 APIs (List.removeLast), so 17
           # crashes lintVitalAnalyzeRelease on the plugin modules.
+          # The lint bundled with AGP calls JDK 21 APIs (List.removeLast) while
+          # analysing plugins, so a 17 runner crashes lintVitalAnalyzeRelease.
           java-version: '21'
 
       # ----------------------
