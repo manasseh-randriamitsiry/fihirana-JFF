@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math';
+import 'package:fihirana/core/utils/home_widget_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fihirana/features/daily_verse/domain/entities/daily_verse.dart';
@@ -22,9 +24,44 @@ class DailyVerseService implements IDailyVerseService {
   /// settings default of enabled=true.
   static const String _scheduledAtKey = 'daily_verse_scheduled_minutes';
 
+  /// The switch DailyVerseRepositoryImpl persists. Mirrored here so the lock
+  /// screen verse follows the same setting as the daily notification.
+  static const String _enabledKey = 'daily_verse_enabled';
+
   /// Get the verse of the day
+  ///
+  /// The home screen widget shows this same verse, so every resolution feeds
+  /// it here instead of from whichever screen happens to ask first.
   @override
   Future<DailyVerse> getVerseOfTheDay() async {
+    final verse = await _resolveVerseOfTheDay();
+    unawaited(HomeWidgetService.updateDailyVerse(verse));
+    unawaited(_showOnLockScreen(verse));
+    return verse;
+  }
+
+  /// Pins today's verse on the lock screen as a silent, ongoing notification.
+  /// Unset means enabled, matching the settings default; a failure here must
+  /// never cost the reader the verse itself.
+  Future<void> _showOnLockScreen(DailyVerse verse) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_enabledKey) == false) return;
+      await DailyVerseNotificationBuilder.showOnLockScreen(
+        reference: verse.reference,
+        text: verse.text,
+        book: verse.book,
+        chapter: verse.chapter,
+        verse: verse.verse,
+      );
+    } catch (e) {
+      if (kDebugMode) {
+        print('Daily verse: could not show the lock screen verse: $e');
+      }
+    }
+  }
+
+  Future<DailyVerse> _resolveVerseOfTheDay() async {
     final prefs = await SharedPreferences.getInstance();
     final today = DateTime.now();
     // Zero-padded, because DateTime.parse below reads this same string back and
@@ -236,6 +273,7 @@ class DailyVerseService implements IDailyVerseService {
   @override
   Future<void> cancelDailyNotifications() async {
     await DailyVerseNotificationBuilder.cancelDailyVerseNotifications();
+    await DailyVerseNotificationBuilder.cancelLockScreenVerse();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_scheduledAtKey);
     if (kDebugMode) {

@@ -6,6 +6,7 @@ import 'package:fihirana/features/intro/presentation/widgets/page_indicator_widg
 import 'package:fihirana/features/intro/presentation/widgets/permission_request_dialog.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
@@ -56,7 +57,9 @@ class WelcomePage extends StatelessWidget {
               ),
             ),
             const Spacer(flex: 2),
-            FilledButton.icon(
+            AppButton(
+              label: l10n.getStarted,
+              icon: Icons.arrow_forward_rounded,
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (_) => PermissionRequestDialog(
@@ -66,8 +69,6 @@ class WelcomePage extends StatelessWidget {
                   },
                 ),
               ),
-              icon: const Icon(Icons.arrow_forward_rounded),
-              label: Text(l10n.getStarted),
             ),
             const SizedBox(height: AppScale.space16),
             Obx(

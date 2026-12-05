@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The widget's own chrome is French; the verse it shows stays Malagasy. -->
+    <string name="widget_daily_verse_label">Verset du jour</string>
+    <string name="widget_daily_verse_empty">Ouvrez Fihirana pour afficher le verset du jour.</string>
+    <string name="widget_daily_verse_stale">Ouvrez Fihirana pour obtenir le verset du jour.</string>
+
+    <string name="widget_now_playing_label">Playing</string>
+    <string name="widget_now_playing_idle">Mitsahatra</string>
+    <string name="widget_now_playing_hint">Handefa hira</string>
+    <string name="widget_now_playing_toggle">Mandeha na mijanona</string>
+    <string name="widget_now_playing_previous">Hira teo aloha</string>
+    <string name="widget_now_playing_next">Hira manaraka</string>
+</resources>

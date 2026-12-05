@@ -6,6 +6,7 @@ import 'package:fihirana/features/bible/presentation/controllers/bible_controlle
 import 'package:fihirana/features/bible/presentation/pages/bible_share_composer_screen.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class BibleSelectionActionBarWidget extends StatelessWidget {
   const BibleSelectionActionBarWidget({super.key});
@@ -52,13 +53,15 @@ class BibleSelectionActionBarWidget extends StatelessWidget {
           child: Row(
             children: [
               // Clear Selection
-              IconButton(
+              AppIconButton(
                 onPressed: () {
                   HapticFeedback.lightImpact();
                   bibleController.clearSelection();
                 },
-                icon: Icon(Icons.close, color: colors.onSurface),
+                icon: Icons.close,
+                foregroundColor: colors.onSurface,
                 tooltip: l10n.clear,
+                haptic: false,
               ),
               const SizedBox(width: AppScale.space12),
               Expanded(
@@ -84,15 +87,17 @@ class BibleSelectionActionBarWidget extends StatelessWidget {
               ),
               const SizedBox(width: AppScale.space12),
               if (isLoggedIn)
-                IconButton(
+                AppIconButton(
                   onPressed: () {
                     HapticFeedback.lightImpact();
                     bibleController.saveHighlight();
                   },
-                  icon: Icon(Icons.highlight_rounded, color: colors.secondary),
+                  icon: Icons.highlight_rounded,
+                  foregroundColor: colors.secondary,
                   tooltip: l10n.saveChanges,
+                  haptic: false,
                 ),
-              IconButton(
+              AppIconButton(
                 onPressed: shareData == null
                     ? null
                     : () {
@@ -104,11 +109,10 @@ class BibleSelectionActionBarWidget extends StatelessWidget {
                           ),
                         );
                       },
-                icon: Icon(
-                  Icons.share_rounded,
-                  color: colors.primary,
-                ),
+                icon: Icons.share_rounded,
+                foregroundColor: colors.primary,
                 tooltip: l10n.share,
+                haptic: false,
               ),
             ],
           ),

@@ -150,28 +150,29 @@ class ErrorHandler {
 
     if (error is String) return error;
 
-    // Handle common error types
+    // Handle common error types. Each message names what failed and the one
+    // thing the reader can do about it; "something went wrong" tells neither.
     if (error.toString().contains('network') ||
         error.toString().contains('connection')) {
-      return 'Network connection error. Please check your internet connection.';
+      return 'No connection. Check your network, then try again.';
     }
 
     if (error.toString().contains('timeout')) {
-      return 'Request timed out. Please try again.';
+      return 'The server took too long to answer. Try again.';
     }
 
     if (error.toString().contains('permission') ||
         error.toString().contains('denied')) {
-      return 'Permission denied. Please check app permissions.';
+      return 'Fihirana is not allowed to do that. Turn the permission on in Settings, then try again.';
     }
 
     if (error.toString().contains('not found') ||
         error.toString().contains('404')) {
-      return 'Resource not found. Please try again later.';
+      return 'That file is not on the server any more. Try another hymn, or check for an update.';
     }
 
-    // Default error message
-    return 'Something went wrong. Please try again.';
+    // The cause is unknown, so the message says what to do next.
+    return 'That did not finish. Try again; if it keeps happening, restart Fihirana.';
   }
 
   /// Handle async operations with error handling

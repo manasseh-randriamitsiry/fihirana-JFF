@@ -57,6 +57,16 @@ jobs:
         run: flutter config --no-analytics
 
       # ----------------------
+      # Design guard
+      # ----------------------
+      # The design system is only real if widgets name roles, not values. This
+      # fails a pull request that adds a raw colour, font size, radius, family
+      # or a direct controller colour read; existing counts are allowed by
+      # tool/design_baseline.json and may only go down.
+      - name: Design guard
+        run: dart run tool/design_guard.dart
+
+      # ----------------------
       # Generate App Icons
       # ----------------------
       - name: Generate App Icons

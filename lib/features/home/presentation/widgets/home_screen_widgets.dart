@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class HomeScreenScaffold extends StatelessWidget {
   final Widget child;
@@ -34,9 +35,9 @@ class HomeScreenScaffold extends StatelessWidget {
         scrolledUnderElevation: 0,
         leading: leading ??
             (showDrawer
-                ? IconButton(
-                    icon: Icon(Icons.menu,
-                        color: colorController.iconColor.value),
+                ? AppIconButton(
+                    icon: Icons.menu,
+                    foregroundColor: colorController.iconColor.value,
                     onPressed: onDrawerPressed,
                   )
                 : null),

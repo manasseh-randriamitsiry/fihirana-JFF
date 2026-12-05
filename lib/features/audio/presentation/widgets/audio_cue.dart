@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 import 'package:fihirana/features/audio/data/services/audio_service.dart';
 import 'package:fihirana/features/hymn/domain/entities/hymn.dart';
@@ -192,10 +193,10 @@ class AudioCueList extends StatelessWidget {
                     service.removeCuedAt(index);
                     onPlayNow?.call(hymn);
                   },
-                  trailing: IconButton(
+                  trailing: AppIconButton(
                     tooltip: l10n.remove,
-                    icon:
-                        const Icon(Icons.close_rounded, size: AppScale.iconMd),
+                    icon: Icons.close_rounded,
+                    iconSize: AppScale.iconMd,
                     onPressed: () => service.removeCuedAt(index),
                   ),
                 );

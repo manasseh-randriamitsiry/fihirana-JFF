@@ -8,6 +8,8 @@ import 'package:fihirana/core/localization/language_controller.dart';
 import 'package:fihirana/app/theme/theme_controller.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/navigation/app_router.dart';
+import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/app_scroll_behavior.dart';
 import 'package:fihirana/core/theme/app_theme_manager.dart';
 import 'package:fihirana/core/lifecycle/app_lifecycle_manager.dart';
 import 'package:fihirana/core/security/app_security_manager.dart';
@@ -41,6 +43,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     _lifecycleManager = AppLifecycleManager();
     _securityManager = AppSecurityManager();
     _themeManager = AppThemeManager();
+
+    // One motion language for every push, including the ones Get.to issues
+    // without an explicit transition. Get exposes its defaults through
+    // `config`, not as settable statics.
+    Get.config(
+      defaultTransition: Transition.cupertino,
+      defaultDurationTransition: AppScale.durPage,
+    );
 
     // Initialize controllers
     _initializeControllers();
@@ -167,6 +177,12 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           return languageController.currentLocale.value;
         },
         supportedLocales: languageController.supportedLocales,
+        // One motion language: a page slides in from the trailing edge as it
+        // does on iOS, and a scroll rubber-bands instead of glowing, on every
+        // platform the app ships to.
+        defaultTransition: Transition.cupertino,
+        transitionDuration: AppScale.durPage,
+        scrollBehavior: const AppScrollBehavior(),
         themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
         theme: theme,
         darkTheme: darkTheme,

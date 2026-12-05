@@ -148,15 +148,6 @@ class AdminDashboardWidget extends StatelessWidget {
                   color: color,
                   size: 24,
                 ),
-                const Spacer(),
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
               ],
             ),
             const Spacer(),

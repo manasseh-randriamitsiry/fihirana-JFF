@@ -27,6 +27,9 @@ class SplashScreen1 extends StatelessWidget {
         child: Scaffold(
           body: PageView(
             controller: splashController.pageController,
+            // The onboarding pages follow the same rubber-band feel as the
+            // rest of the app instead of the platform's clamping edge.
+            physics: const BouncingScrollPhysics(),
             onPageChanged: splashController.updatePage,
             children: const [
               LanguageSelectionPage(),

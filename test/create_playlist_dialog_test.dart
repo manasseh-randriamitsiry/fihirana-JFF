@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_theme.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/features/playlist/presentation/widgets/create_playlist_dialog.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
@@ -57,13 +58,13 @@ void main() {
       onCreate: (title, _) => createdTitle = title,
     );
 
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(AppButton).last);
     await tester.pumpAndSettle();
     expect(createdTitle, isNull);
     expect(find.byType(CreatePlaylistDialog), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'Fiderana');
-    await tester.tap(find.byType(FilledButton));
+    await tester.tap(find.byType(AppButton).last);
     await tester.pumpAndSettle();
     expect(createdTitle, 'Fiderana');
     expect(find.byType(CreatePlaylistDialog), findsNothing);
@@ -71,10 +72,12 @@ void main() {
     await tester.tap(find.byKey(const Key('open-playlist-dialog')));
     await tester.pumpAndSettle();
     await tester.tap(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(TextButton),
-      ),
+      find
+          .descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(AppButton),
+          )
+          .first,
     );
     await tester.pumpAndSettle();
     expect(find.byType(CreatePlaylistDialog), findsNothing);

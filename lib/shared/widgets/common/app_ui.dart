@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 import 'package:fihirana/core/design_system/components/app_sheet.dart';
 import 'package:fihirana/core/design_system/components/app_state_view.dart';
@@ -31,10 +32,14 @@ class AppPageScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextTheme type = Theme.of(context).textTheme;
     final AppSurfaces s = AppSurfaces.of(context);
+    // A pushed page leaves the platform's chevron behind it: the label names
+    // where the finger goes back to, and the leading-edge gesture matches it.
+    final Widget? resolvedLeading = leading ??
+        (Navigator.of(context).canPop() ? const AppBackButton() : null);
     return Scaffold(
       backgroundColor: s.paper,
       appBar: AppBar(
-        leading: leading,
+        leading: resolvedLeading,
         title: Text(
           title,
           style: largeTitle ? type.displaySmall : type.titleLarge,
@@ -153,7 +158,7 @@ class AppTapCard extends StatelessWidget {
           customBorder: RoundedRectangleBorder(borderRadius: corner),
           hoverColor: s.pressed,
           focusColor: s.focus.withValues(alpha: 0.18),
-          splashColor: s.accent.withValues(alpha: 0.10),
+          splashFactory: NoSplash.splashFactory,
           highlightColor: s.pressed,
           child: Padding(padding: padding, child: child),
         ),

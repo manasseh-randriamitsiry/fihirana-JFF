@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:fihirana/app/theme/color_controller.dart';
-import 'package:fihirana/features/bible/presentation/controllers/bible_highlight_controller.dart';
+
+import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
+import 'package:fihirana/core/design_system/components/app_sheet.dart';
 import 'package:fihirana/features/bible/presentation/controllers/bible_controller.dart';
+import 'package:fihirana/features/bible/presentation/controllers/bible_highlight_controller.dart';
 import 'package:fihirana/features/bible/domain/entities/bible_highlight.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
-import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/shared/widgets/common/app_ui.dart';
 
+/// The verses a reader has marked.
+///
+/// It reads like the rest of the register: a group head per book, ruled rows on
+/// the second paper step, and the reader's own typeface. The one colour that
+/// stays literal is the highlighter swatch, because that colour is the user's
+/// mark, not the app's palette.
 class BibleHighlightsPage extends StatefulWidget {
   const BibleHighlightsPage({super.key});
 
@@ -15,7 +25,6 @@ class BibleHighlightsPage extends StatefulWidget {
 }
 
 class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
-  final ColorController colorController = Get.find<ColorController>();
   final BibleController bibleController = Get.find<BibleController>();
   late final BibleHighlightController highlightController;
 
@@ -31,74 +40,27 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      backgroundColor: colorController.backgroundColor.value,
       appBar: AppBar(
-        backgroundColor: colorController.backgroundColor.value,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorController.iconColor.value,
-          ),
+        leading: AppIconButton(
+          icon: Icons.arrow_back_ios_new_rounded,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(
-          l10n.savedVerses,
-          style: TextStyle(
-            fontFamily: 'Roboto',
-            color: colorController.textColor.value,
-            fontWeight: FontWeight.w600,
-            fontSize: 18,
-          ),
-        ),
+        title: Text(l10n.savedVerses),
       ),
       body: Obx(() {
         final highlights = highlightController.allUserHighlights;
 
         if (highlights.isEmpty) {
-          return _buildEmptyState(context);
+          return AppEmptyState(
+            icon: Icons.bookmark_border_rounded,
+            title: l10n.noSavedVerses,
+            message: l10n.saveVersesByHighlighting,
+          );
         }
 
         return _buildHighlightsList(context, highlights);
       }),
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.bookmark_border_rounded,
-            size: 64,
-            color: colorController.textColor.value.withValues(alpha: 0.3),
-          ),
-          const SizedBox(height: AppScale.space16),
-          Text(
-            l10n.noSavedVerses,
-            style: TextStyle(
-              fontFamily: 'Roboto',
-              color: colorController.textColor.value.withValues(alpha: 0.7),
-              fontSize: 18,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: AppScale.space8),
-          Text(
-            l10n.saveVersesByHighlighting,
-            style: TextStyle(
-              fontFamily: 'Roboto',
-              color: colorController.textColor.value.withValues(alpha: 0.5),
-              fontSize: 14,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
     );
   }
 
@@ -114,7 +76,7 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
     }
 
     return ListView.builder(
-      padding: const EdgeInsets.all(AppScale.space16),
+      padding: const EdgeInsets.only(bottom: AppScale.space24),
       itemCount: groupedHighlights.length,
       itemBuilder: (context, index) {
         final bookName = groupedHighlights.keys.elementAt(index);
@@ -123,22 +85,13 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppScale.space12),
-              child: Text(
-                bookName,
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  color: colorController.primaryColor.value,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+            AppGroupHead(title: bookName, count: bookHighlights.length),
+            for (final highlight in bookHighlights)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                    AppScale.gutter, 0, AppScale.gutter, AppScale.space8),
+                child: _buildHighlightItem(context, highlight),
               ),
-            ),
-            ...bookHighlights
-                .map((highlight) => _buildHighlightItem(context, highlight)),
-            if (index < groupedHighlights.length - 1)
-              const SizedBox(height: AppScale.space16),
           ],
         );
       },
@@ -146,14 +99,17 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
   }
 
   Widget _buildHighlightItem(BuildContext context, BibleHighlight highlight) {
+    final AppSurfaces s = AppSurfaces.of(context);
+    final TextTheme type = Theme.of(context).textTheme;
+    final String reference = '${highlight.bookName} ${highlight.chapter}:'
+        '${highlight.startVerse}'
+        '${highlight.endVerse != highlight.startVerse ? '-${highlight.endVerse}' : ''}';
+
     return Container(
-      margin: const EdgeInsets.only(bottom: AppScale.space8),
       decoration: BoxDecoration(
-        color: colorController.primaryColor.value.withValues(alpha: 0.05),
+        color: s.paper2,
         borderRadius: BorderRadius.circular(AppScale.radiusRow),
-        border: Border.all(
-          color: colorController.primaryColor.value.withValues(alpha: 0.1),
-        ),
+        border: Border.all(color: s.rule, width: AppScale.ruleHair),
       ),
       child: InkWell(
         onTap: () => _navigateToHighlight(context, highlight),
@@ -165,9 +121,10 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
             children: [
               Row(
                 children: [
+                  // The reader's own highlighter colour: data, not palette.
                   Container(
-                    width: 12,
-                    height: 12,
+                    width: AppScale.space12,
+                    height: AppScale.space12,
                     decoration: BoxDecoration(
                       color: _getColorFromString(highlight.color),
                       shape: BoxShape.circle,
@@ -176,22 +133,13 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
                   const SizedBox(width: AppScale.space8),
                   Expanded(
                     child: Text(
-                      '${highlight.bookName} ${highlight.chapter}:${highlight.startVerse}${highlight.endVerse != highlight.startVerse ? '-$highlight.endVerse' : ''}',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: colorController.primaryColor.value,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      reference,
+                      style: type.labelLarge?.copyWith(color: s.accent),
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.delete_outline_rounded,
-                      color: colorController.textColor.value
-                          .withValues(alpha: 0.5),
-                      size: 20,
-                    ),
+                  AppIconButton(
+                    icon: Icons.delete_outline_rounded,
+                    iconSize: AppScale.iconMd,
                     onPressed: () => _showDeleteDialog(context, highlight),
                   ),
                 ],
@@ -202,25 +150,14 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return Text(
-                      'Chargement...',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: colorController.textColor.value
-                            .withValues(alpha: 0.7),
-                        fontSize: 14,
-                      ),
+                      AppLocalizations.of(context).loading,
+                      style: type.bodySmall,
                     );
                   }
 
                   return Text(
-                    snapshot.data ?? 'Verse not found',
-                    style: TextStyle(
-                      fontFamily: 'Roboto',
-                      color: colorController.textColor.value
-                          .withValues(alpha: 0.8),
-                      fontSize: 14,
-                      height: 1.4,
-                    ),
+                    snapshot.data ?? '',
+                    style: type.bodyMedium?.copyWith(color: s.ink2),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                   );
@@ -260,7 +197,7 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
         final verses = chapterData.verses;
 
         if (highlight.startVerse == highlight.endVerse) {
-          return verses[highlight.startVerse] ?? 'Verse not found';
+          return verses[highlight.startVerse] ?? '';
         } else {
           final verseTexts = <String>[];
           for (int i = highlight.startVerse; i <= highlight.endVerse; i++) {
@@ -272,9 +209,9 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
         }
       }
     } catch (e) {
-      // Handle error
+      // An unreadable chapter simply shows no verse text.
     }
-    return 'Verse not found';
+    return '';
   }
 
   void _navigateToHighlight(BuildContext context, BibleHighlight highlight) {
@@ -294,31 +231,12 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: colorController.backgroundColor.value,
-        title: Text(
-          l10n.deleteHighlight,
-          style: TextStyle(
-            color: colorController.textColor.value,
-            fontFamily: 'Roboto',
-          ),
-        ),
-        content: Text(
-          l10n.confirmDeleteHighlight,
-          style: TextStyle(
-            color: colorController.textColor.value.withValues(alpha: 0.8),
-            fontFamily: 'Roboto',
-          ),
-        ),
+        title: Text(l10n.deleteHighlight),
+        content: Text(l10n.confirmDeleteHighlight),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(
-              l10n.cancel,
-              style: TextStyle(
-                color: colorController.primaryColor.value,
-                fontFamily: 'Roboto',
-              ),
-            ),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -327,10 +245,7 @@ class _BibleHighlightsPageState extends State<BibleHighlightsPage> {
             },
             child: Text(
               l10n.delete,
-              style: const TextStyle(
-                color: Colors.red,
-                fontFamily: 'Roboto',
-              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
         ],

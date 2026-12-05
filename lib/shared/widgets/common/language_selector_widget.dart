@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/localization/translation_controller.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class LanguageSelectorWidget extends StatelessWidget {
   final String? selectedLanguage;
@@ -183,9 +184,10 @@ class LanguageSelectorButton extends StatelessWidget {
         return ElevatedButton.icon(
           onPressed: () {
             if (useBottomSheet) {
-              showModalBottomSheet(
+              showAppSheet(
                 context: context,
                 isScrollControlled: true,
+                sheetAnimationStyle: appSheetAnimationStyle,
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.vertical(
                       top: Radius.circular(AppScale.radiusSheet)),

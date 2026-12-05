@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/features/history/di/history_di.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
 class ClearHistoryDialogWidget extends StatelessWidget {
@@ -22,16 +23,20 @@ class ClearHistoryDialogWidget extends StatelessWidget {
       content:
           Text(l10n.historyCannotBeUndone, style: TextStyle(color: textColor)),
       actions: [
-        TextButton(
+        AppButton(
+          label: l10n.no,
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
           onPressed: () => Get.back(),
-          child: Text(l10n.no, style: TextStyle(color: textColor)),
         ),
-        TextButton(
+        AppButton(
+          label: l10n.yes,
+          tone: AppButtonTone.destructive,
+          size: AppButtonSize.small,
           onPressed: () {
             historyController.clearHistory();
             Get.back();
           },
-          child: Text(l10n.yes, style: const TextStyle(color: Colors.red)),
         ),
       ],
     );
@@ -56,16 +61,20 @@ class DeleteSelectedHistoryDialogWidget extends StatelessWidget {
       content:
           Text(l10n.historyCannotBeUndone, style: TextStyle(color: textColor)),
       actions: [
-        TextButton(
+        AppButton(
+          label: l10n.no,
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
           onPressed: () => Get.back(),
-          child: Text(l10n.no, style: TextStyle(color: textColor)),
         ),
-        TextButton(
+        AppButton(
+          label: l10n.yes,
+          tone: AppButtonTone.destructive,
+          size: AppButtonSize.small,
           onPressed: () {
             historyController.deleteSelectedItems();
             Get.back();
           },
-          child: Text(l10n.yes, style: const TextStyle(color: Colors.red)),
         ),
       ],
     );

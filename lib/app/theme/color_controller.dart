@@ -67,8 +67,11 @@ class ColorController extends GetxController {
     },
     {
       'name': 'Dark Mode',
-      'primary': const Color(0xFFBB86FC), // Light purple
-      'accent': const Color(0xFF03DAC6), // Teal
+      // The brand blue, lifted so it reads on dark paper. (This slot used to
+      // carry Material's template purple, which made the scheme look like the
+      // scaffold it started from.)
+      'primary': const Color(0xFF8AB4FF),
+      'accent': const Color(0xFF66E0D2), // Teal, lifted for dark paper
       'text': const Color(0xFFE1E1E1), // Light gray text
       'background': const Color(0xFF121212), // Dark gray (Material Design dark)
       'drawer': const Color(0xFF1E1E1E), // Slightly lighter dark
