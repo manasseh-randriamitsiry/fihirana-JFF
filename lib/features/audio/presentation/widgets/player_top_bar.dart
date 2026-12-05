@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
 class PlayerTopBar extends StatelessWidget {
@@ -22,10 +23,9 @@ class PlayerTopBar extends StatelessWidget {
           horizontal: AppScale.gutter, vertical: AppScale.space8),
       child: Row(
         children: [
-          IconButton(
+          AppIconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                size: AppScale.iconLg),
+            icon: Icons.keyboard_arrow_down_rounded,
             onPressed: onClose ?? () => Navigator.of(context).pop(),
           ),
           Expanded(

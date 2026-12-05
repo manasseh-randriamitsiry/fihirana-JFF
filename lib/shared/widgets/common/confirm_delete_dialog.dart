@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'localization_extension.dart';
 
 class ConfirmDeleteDialog extends StatelessWidget {
@@ -33,22 +34,20 @@ class ConfirmDeleteDialog extends StatelessWidget {
         style: TextStyle(color: colorController.textColor.value),
       ),
       actions: [
-        TextButton(
+        AppButton(
+          label: cancelText ?? context.translate((l) => l.cancel),
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
           onPressed: () => Navigator.pop(context),
-          child: Text(
-            cancelText ?? context.translate((l) => l.cancel),
-            style: TextStyle(color: colorController.textColor.value),
-          ),
         ),
-        TextButton(
+        AppButton(
+          label: confirmText ?? context.translate((l) => l.delete),
+          tone: AppButtonTone.destructive,
+          size: AppButtonSize.small,
           onPressed: () {
             Navigator.pop(context);
             onConfirm();
           },
-          child: Text(
-            confirmText ?? context.translate((l) => l.delete),
-            style: const TextStyle(color: Colors.red),
-          ),
         ),
       ],
     );

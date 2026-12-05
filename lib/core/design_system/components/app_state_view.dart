@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 
 /// The four states every region that loads data has to answer.
@@ -53,9 +54,11 @@ class AppStateView extends StatelessWidget {
           message: errorMessage,
           action: onRetry == null
               ? null
-              : FilledButton.tonal(
+              : AppButton(
+                  label: context.translate((l) => l.tryAgain),
+                  tone: AppButtonTone.tinted,
                   onPressed: onRetry,
-                  child: Text(context.translate((l) => l.tryAgain))),
+                ),
           alarm: true,
         );
       case AppState.full:

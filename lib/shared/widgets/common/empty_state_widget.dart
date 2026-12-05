@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/core/constants/app_dimensions.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final String message;
@@ -61,23 +62,9 @@ class EmptyStateWidget extends StatelessWidget {
                 .slideY(begin: 0.2, end: 0),
             if (onActionPressed != null && actionLabel != null) ...[
               const SizedBox(height: AppScale.space40),
-              ElevatedButton(
+              AppButton(
+                label: actionLabel!,
                 onPressed: onActionPressed,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: colorController.primaryColor.value,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: AppScale.space24, vertical: AppScale.space12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppScale.radiusFloat),
-                  ),
-                  elevation: 0,
-                ),
-                child: Text(
-                  actionLabel!,
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
-                ),
               )
                   .animate()
                   .fadeIn(delay: 400.ms, duration: 600.ms)

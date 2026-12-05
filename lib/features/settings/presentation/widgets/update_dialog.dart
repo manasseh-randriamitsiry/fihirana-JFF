@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fihirana/core/utils/version_check_service.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
 class UpdateDialog extends StatefulWidget {
@@ -85,32 +86,41 @@ class _UpdateDialogState extends State<UpdateDialog> {
       title: Text(l10n.updateAvailableTitle),
       content: Text(l10n.updateAvailableContent),
       actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-          child: Text(l10n.no),
+        AppButton(
+          label: l10n.no,
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
+          onPressed: () => Navigator.of(context).pop(),
         ),
         if (!_downloadCompleted && !_isDownloading) ...[
-          TextButton(
+          AppButton(
+            label: l10n.download,
+            tone: AppButtonTone.gray,
+            size: AppButtonSize.small,
             onPressed: _startFlexibleUpdate,
-            child: Text(l10n.download),
           ),
-          TextButton(
+          AppButton(
+            label: l10n.updateNow,
+            tone: AppButtonTone.filled,
+            size: AppButtonSize.small,
             onPressed: _performImmediateUpdate,
-            child: Text(l10n.updateNow),
           ),
         ],
         if (_isDownloading) ...[
-          TextButton(
+          AppButton(
+            label: l10n.downloading3,
+            tone: AppButtonTone.gray,
+            size: AppButtonSize.small,
+            isLoading: true,
             onPressed: null,
-            child: Text(l10n.downloading3),
           ),
         ],
         if (_downloadCompleted) ...[
-          TextButton(
+          AppButton(
+            label: l10n.install,
+            tone: AppButtonTone.filled,
+            size: AppButtonSize.small,
             onPressed: _completeFlexibleUpdate,
-            child: Text(l10n.install),
           ),
         ],
       ],

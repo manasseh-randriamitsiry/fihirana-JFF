@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 import 'package:fihirana/core/design_system/components/app_sheet.dart';
 import 'package:fihirana/core/design_system/components/app_state_view.dart';
@@ -54,9 +55,9 @@ class _PlaylistBottomSheetState extends State<PlaylistBottomSheet> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              IconButton(
+              AppIconButton(
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                icon: const Icon(Icons.close_rounded, size: AppScale.iconLg),
+                icon: Icons.close_rounded,
                 onPressed: () => Navigator.pop(context),
               ),
             ],
@@ -119,10 +120,10 @@ class _PlaylistBottomSheetState extends State<PlaylistBottomSheet> {
                           : isDownloaded
                               ? Icon(Icons.check_circle_rounded,
                                   size: AppScale.iconMd, color: s.accent)
-                              : IconButton(
+                              : AppIconButton(
                                   tooltip: l10n.download,
-                                  icon: const Icon(Icons.download_rounded,
-                                      size: AppScale.iconMd),
+                                  icon: Icons.download_rounded,
+                                  iconSize: AppScale.iconMd,
                                   onPressed: () {
                                     widget.onDownload?.call(hymn);
                                     setState(() {});

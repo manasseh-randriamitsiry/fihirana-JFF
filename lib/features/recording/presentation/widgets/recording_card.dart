@@ -7,6 +7,7 @@ import 'recording_countdown.dart';
 import 'recording_waveform.dart';
 import 'recording_controls.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class RecordingCard extends StatelessWidget {
   final RecordingController controller;
@@ -99,14 +100,14 @@ class RecordingCard extends StatelessWidget {
                 ),
               ),
               if (controller.isRecording.value)
-                IconButton(
-                  icon:
-                      Icon(Icons.close, color: colorController.textColor.value),
+                AppIconButton(
+                  icon: Icons.close,
+                  foregroundColor: colorController.textColor.value,
                   onPressed: onClose,
                 ),
-              IconButton(
-                icon: Icon(Icons.keyboard_arrow_down,
-                    color: colorController.textColor.value),
+              AppIconButton(
+                icon: Icons.keyboard_arrow_down,
+                foregroundColor: colorController.textColor.value,
                 onPressed: onMinimize,
               ),
             ],

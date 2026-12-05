@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
 class CreatePlaylistDialog extends StatefulWidget {
@@ -84,18 +85,22 @@ class _CreatePlaylistDialogState extends State<CreatePlaylistDialog> {
         ],
       ),
       actions: [
-        TextButton(
+        AppButton(
+          label: l10n.cancel,
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
           onPressed: () => Navigator.pop(context),
-          child: Text(l10n.cancel),
         ),
-        FilledButton(
+        AppButton(
+          label: l10n.create,
+          tone: AppButtonTone.filled,
+          size: AppButtonSize.small,
           onPressed: () {
             if (_titleController.text.isNotEmpty) {
               widget.onCreate(_titleController.text, _selectedDate);
               Navigator.pop(context);
             }
           },
-          child: Text(l10n.create),
         ),
       ],
     );

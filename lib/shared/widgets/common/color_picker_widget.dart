@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
@@ -53,7 +54,7 @@ class ColorPickerWidget extends StatelessWidget {
 
   // Method to show the color picker as a bottom sheet
   static void showColorPickerDialog(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

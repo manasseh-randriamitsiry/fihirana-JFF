@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class AddToPlaylistSheet extends StatefulWidget {
   final String hymnId;
@@ -147,8 +148,9 @@ class _AddToPlaylistSheetState extends State<AddToPlaylistSheet> {
                           color: textColor,
                         ),
                       ),
-                      IconButton(
-                        icon: Icon(Icons.close, color: textColor),
+                      AppIconButton(
+                        icon: Icons.close,
+                        foregroundColor: textColor,
                         onPressed: () => Get.back(),
                       ),
                     ],

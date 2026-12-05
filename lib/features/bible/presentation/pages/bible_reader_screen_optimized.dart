@@ -12,6 +12,7 @@ import 'package:fihirana/app/theme/font_controller.dart';
 import 'package:fihirana/features/bible/presentation/widgets/bible_search_dialog.dart';
 import 'package:fihirana/features/bible/presentation/widgets/bible_settings_bottom_sheet_widget.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class BibleReaderScreenOptimized extends StatefulWidget {
   const BibleReaderScreenOptimized({super.key});
@@ -104,13 +105,11 @@ class _BibleReaderScreenOptimizedState
         backgroundColor: colorController.backgroundColor.value,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            controller.selectedBook.isEmpty
-                ? Icons.menu_rounded
-                : Icons.arrow_back_ios_new_rounded,
-            color: colorController.iconColor.value,
-          ),
+        leading: AppIconButton(
+          icon: controller.selectedBook.isEmpty
+              ? Icons.menu_rounded
+              : Icons.arrow_back_ios_new_rounded,
+          foregroundColor: colorController.iconColor.value,
           onPressed: () {
             if (controller.selectedBook.isEmpty) {
               Scaffold.of(context).openDrawer();
@@ -136,47 +135,37 @@ class _BibleReaderScreenOptimizedState
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (controller.selectedBook.isNotEmpty) ...[
-                  IconButton(
-                    icon: Icon(
-                      controller.isSelecting.value
-                          ? Icons.close_rounded
-                          : Icons.checklist_rounded,
-                      color: colorController.iconColor.value,
-                    ),
+                  AppIconButton(
+                    icon: controller.isSelecting.value
+                        ? Icons.close_rounded
+                        : Icons.checklist_rounded,
+                    foregroundColor: colorController.iconColor.value,
                     onPressed: controller.isSelecting.value
                         ? controller.clearVerseSelection
                         : controller.startVerseSelection,
                   ),
                   if (controller.isSelecting.value &&
                       controller.selectedVerses.isNotEmpty) ...[
-                    IconButton(
-                      icon: Icon(
-                        Icons.highlight_rounded,
-                        color: colorController.iconColor.value,
-                      ),
+                    AppIconButton(
+                      icon: Icons.highlight_rounded,
+                      foregroundColor: colorController.iconColor.value,
                       onPressed: () => _showHighlightOptions(context),
                     ),
-                    IconButton(
-                      icon: Icon(
-                        Icons.share_rounded,
-                        color: colorController.iconColor.value,
-                      ),
+                    AppIconButton(
+                      icon: Icons.share_rounded,
+                      foregroundColor: colorController.iconColor.value,
                       onPressed: () => _shareSelectedVerses(context),
                     ),
                   ],
                 ],
-                IconButton(
-                  icon: Icon(
-                    Icons.search_rounded,
-                    color: colorController.iconColor.value,
-                  ),
+                AppIconButton(
+                  icon: Icons.search_rounded,
+                  foregroundColor: colorController.iconColor.value,
                   onPressed: () => _showSearchDialog(context),
                 ),
-                IconButton(
-                  icon: Icon(
-                    Icons.more_vert_rounded,
-                    color: colorController.iconColor.value,
-                  ),
+                AppIconButton(
+                  icon: Icons.more_vert_rounded,
+                  foregroundColor: colorController.iconColor.value,
                   onPressed: () => _showSettingsBottomSheet(context),
                 ),
               ],
@@ -377,7 +366,7 @@ class _BibleReaderScreenOptimizedState
   }
 
   void _showSettingsBottomSheet(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -386,7 +375,7 @@ class _BibleReaderScreenOptimizedState
   }
 
   void _showHighlightOptions(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       builder: (context) => Container(
         padding: const EdgeInsets.all(AppScale.space16),

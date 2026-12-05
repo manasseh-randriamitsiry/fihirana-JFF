@@ -10,6 +10,7 @@ import 'package:fihirana/shared/widgets/common/font_picker_widget.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/shared/widgets/common/simple_language_picker.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -19,10 +20,10 @@ class SettingsScreen extends StatelessWidget {
     final themeController = Get.find<ThemeController>();
     return AppPageScaffold(
       title: context.translate((l) => l.settings),
-      leading: IconButton(
+      leading: AppIconButton(
         tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
         onPressed: Get.find<ShellController>().toggleDrawer,
-        icon: const Icon(Icons.menu_rounded),
+        icon: Icons.menu_rounded,
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: AppScale.space24),

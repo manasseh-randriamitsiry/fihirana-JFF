@@ -12,6 +12,7 @@ import 'package:fihirana/features/hymn/presentation/widgets/hymn_list_item.dart'
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_state_view.dart';
 
 class FavoritesPage extends StatefulWidget {
@@ -74,10 +75,10 @@ class _FavoritesPageState extends State<FavoritesPage> {
   Widget build(BuildContext context) {
     return AppPageScaffold(
       title: context.translate((l) => l.favorites),
-      leading: IconButton(
+      leading: AppIconButton(
         tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
         onPressed: Get.find<ShellController>().toggleDrawer,
-        icon: const Icon(Icons.menu_rounded),
+        icon: Icons.menu_rounded,
       ),
       body: Column(
         children: [
@@ -105,8 +106,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   // Every favorite, not a leading slice: ids already probed are
                   // skipped, so the cost is one batched query and hymns past the
                   // cap used to render with no audio state at all.
-                  WidgetsBinding.instance.addPostFrameCallback(
-                      (_) => _checkAudioFor(favorites));
+                  WidgetsBinding.instance
+                      .addPostFrameCallback((_) => _checkAudioFor(favorites));
                 }
                 final matching = _query.isEmpty
                     ? favorites

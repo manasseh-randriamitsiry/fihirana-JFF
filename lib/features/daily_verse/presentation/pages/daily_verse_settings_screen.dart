@@ -7,6 +7,7 @@ import 'package:fihirana/core/utils/translation_service.dart';
 import 'package:fihirana/core/localization/language_controller.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class DailyVerseSettingsScreen extends StatelessWidget {
   DailyVerseSettingsScreen({super.key});
@@ -310,10 +311,11 @@ class DailyVerseSettingsScreen extends StatelessWidget {
       if (context.mounted) {
         Navigator.pop(context); // Close loading
 
-        showModalBottomSheet(
+        showAppSheet(
           context: context,
           isScrollControlled: true,
           showDragHandle: true,
+          sheetAnimationStyle: appSheetAnimationStyle,
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.vertical(
                 top: Radius.circular(AppScale.radiusSheet)),

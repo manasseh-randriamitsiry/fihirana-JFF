@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 
 class SongInfoSection extends StatelessWidget {
@@ -54,19 +54,11 @@ class SongInfoSection extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppScale.space12),
-        IconButton(
+        AppIconButton(
           tooltip: l10n.favorites,
-          onPressed: onToggleFavorite == null
-              ? null
-              : () {
-                  HapticFeedback.lightImpact();
-                  onToggleFavorite!();
-                },
-          icon: Icon(
-            isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-            size: AppScale.iconLg,
-            color: isFavorite ? s.accent : s.ink,
-          ),
+          onPressed: onToggleFavorite,
+          icon: isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+          foregroundColor: isFavorite ? s.accent : s.ink,
         ),
       ],
     );

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/features/daily_verse/domain/entities/daily_verse.dart';
 import 'package:fihirana/features/daily_verse/domain/usecases/get_verse_of_the_day_usecase.dart';
+import 'package:fihirana/core/utils/home_widget_service.dart';
 import 'package:fihirana/features/daily_verse/domain/usecases/load_daily_verse_settings_usecase.dart';
 import 'package:fihirana/features/daily_verse/domain/usecases/save_daily_verse_settings_usecase.dart';
 import 'package:fihirana/features/daily_verse/domain/usecases/toggle_daily_verse_usecase.dart';
@@ -104,6 +105,8 @@ class DailyVerseController extends GetxController with WidgetsBindingObserver {
         enabled, notificationTime.value.hour, notificationTime.value.minute);
     await _toggleDailyVerseUseCase(
         enabled, notificationTime.value.hour, notificationTime.value.minute);
+    // Turning the verse on is the moment to offer its home screen widget.
+    if (enabled) await HomeWidgetService.requestPinDailyVerseWidget();
     await refreshDeliveryRisk();
   }
 

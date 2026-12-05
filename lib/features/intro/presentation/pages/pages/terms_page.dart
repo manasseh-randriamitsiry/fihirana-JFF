@@ -8,6 +8,7 @@ import 'package:fihirana/features/intro/presentation/widgets/username_input_widg
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class TermsPage extends StatelessWidget {
   const TermsPage({super.key});
@@ -103,9 +104,10 @@ class _AccountActions extends StatelessWidget {
       final isSigningIn = splashController.isSigningIn.value;
 
       if (!agreementAccepted) {
-        return FilledButton(
+        return AppButton(
+          label: l10n.acceptTermsToContinue,
+          expanded: true,
           onPressed: null,
-          child: Text(l10n.acceptTermsToContinue),
         );
       }
 
@@ -117,34 +119,29 @@ class _AccountActions extends StatelessWidget {
               labelText: l10n.enterYourName,
             ),
             const SizedBox(height: AppScale.space12),
-            OutlinedButton.icon(
-              onPressed:
-                  isSigningIn ? null : splashController.handleGoogleSignIn,
-              icon: isSigningIn
-                  ? const SizedBox(
-                      width: AppScale.space16,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.login_rounded),
-              label: Text(isSigningIn ? l10n.signingIn : l10n.signInWithGoogle),
+            AppButton(
+              label: isSigningIn ? l10n.signingIn : l10n.signInWithGoogle,
+              icon: Icons.login_rounded,
+              tone: AppButtonTone.outlined,
+              isLoading: isSigningIn,
+              expanded: true,
+              onPressed: splashController.handleGoogleSignIn,
             ),
             const SizedBox(height: AppScale.space12),
           ],
-          FilledButton(
+          AppButton(
+            label: signedIn
+                ? l10n.continueAs(splashController.googleUserName.value)
+                : hasUsername
+                    ? l10n.continueAs(
+                        splashController.usernameController.text.trim())
+                    : l10n.enterAtLeastCharacters,
+            expanded: true,
             onPressed: signedIn || hasUsername
                 ? (signedIn
                     ? splashController.handleGoogleUserContinue
                     : splashController.handleUsernameSubmit)
                 : null,
-            child: Text(
-              signedIn
-                  ? l10n.continueAs(splashController.googleUserName.value)
-                  : hasUsername
-                      ? l10n.continueAs(
-                          splashController.usernameController.text.trim())
-                      : l10n.enterAtLeastCharacters,
-            ),
           ),
         ],
       );

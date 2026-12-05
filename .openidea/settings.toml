@@ -1,0 +1,5 @@
+[languages.python]
+interpreter = "/opt/homebrew/bin/python3"
+
+[vcs.github]
+account = "manasseh-randriamitsiry"
