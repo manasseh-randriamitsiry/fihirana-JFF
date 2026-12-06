@@ -2513,4 +2513,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get radioNeedsInternet =>
       'Radio is played over the internet. Connect to the internet, then try again.';
+
+  @override
+  String get gospelRadio => 'Gospel';
+
+  @override
+  String get mixedRadio => 'Mixed radio';
+
+  @override
+  String get noMixedStations => 'No mixed station is available right now.';
 }

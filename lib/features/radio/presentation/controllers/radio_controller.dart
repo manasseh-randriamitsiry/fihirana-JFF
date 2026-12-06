@@ -13,8 +13,8 @@ import 'package:fihirana/features/radio/data/services/radio_station_store.dart';
 import 'package:fihirana/features/radio/data/services/radio_stream_probe.dart';
 import 'package:fihirana/features/radio/domain/entities/radio_station.dart';
 
-/// The radio section's state: the stations the directory offers, the ones the
-/// user saved, the name being searched, and the stream the app is tuned to.
+/// The radio section's state: the two listings the directory offers, the ones
+/// the user saved, the name being searched, and the stream the app is tuned to.
 ///
 /// Every station is tried before it is offered: the directory's health check
 /// only says a server answered, not that it sends audio this phone can play.
@@ -40,7 +40,13 @@ class RadioController extends GetxController implements RadioPlayback {
   /// few enough that a phone on mobile data is not opening all of them.
   static const int _probeConcurrency = 6;
 
-  final RxList<RadioStation> stations = <RadioStation>[].obs;
+  /// The gospel broadcasters and the general Malagasy ones.
+  final RxList<RadioStation> gospelStations = <RadioStation>[].obs;
+  final RxList<RadioStation> mixedStations = <RadioStation>[].obs;
+
+  /// The section being looked at.
+  final Rx<RadioStationKind> kind = RadioStationKind.gospel.obs;
+
   final RxList<RadioStation> favorites = <RadioStation>[].obs;
   final RxString query = ''.obs;
   final RxBool isLoading = false.obs;
@@ -62,7 +68,7 @@ class RadioController extends GetxController implements RadioPlayback {
   StreamSubscription<PlaybackEvent>? _playbackEventSubscription;
   Worker? _hymnWorker;
 
-  /// Bumped whenever the listing is replaced, so tests from an older listing
+  /// Bumped whenever the listings are replaced, so tests from an older listing
   /// stop reporting into the new one.
   int _generation = 0;
 
@@ -110,6 +116,10 @@ class RadioController extends GetxController implements RadioPlayback {
     }
   }
 
+  /// The list of the section being looked at.
+  RxList<RadioStation> get stations =>
+      kind.value == RadioStationKind.gospel ? gospelStations : mixedStations;
+
   /// The stations the page shows: the name filter, favorites first, then the
   /// most listened.
   List<RadioStation> get visibleStations {
@@ -132,6 +142,8 @@ class RadioController extends GetxController implements RadioPlayback {
 
   void setQuery(String value) => query.value = value;
 
+  void setKind(RadioStationKind value) => kind.value = value;
+
   Future<void> toggleFavorite(RadioStation station) async {
     if (isFavorite(station)) {
       favorites.removeWhere((RadioStation saved) => saved.id == station.id);
@@ -147,14 +159,44 @@ class RadioController extends GetxController implements RadioPlayback {
     isLoading.value = true;
     errorMessage.value = '';
     final int generation = ++_generation;
+
+    final List<List<RadioStation>?> loaded = await Future.wait(
+      <Future<List<RadioStation>?>>[
+        _loadList(_service.fetchGospelStations, RadioStationKind.gospel),
+        _loadList(_service.fetchMixedStations, RadioStationKind.mixed),
+      ],
+    );
+
+    if (generation != _generation) return;
+    final List<RadioStation>? gospel = loaded[0];
+    final List<RadioStation>? mixed = loaded[1];
+    if (gospel != null) gospelStations.assignAll(gospel);
+    if (mixed != null) mixedStations.assignAll(mixed);
+    isOffline.value =
+        gospel == null && mixed == null ? !(await _hasConnection()) : false;
+    isLoading.value = false;
+
+    if (gospel != null || mixed != null) {
+      unawaited(_verifyStreams(generation));
+    }
+  }
+
+  /// One listing, with the favorites of that section kept in even when the
+  /// directory stops returning them, and the stations known to be broken left
+  /// out. Returns null when the directory did not answer.
+  Future<List<RadioStation>?> _loadList(
+    Future<List<RadioStation>> Function() fetch,
+    RadioStationKind kind,
+  ) async {
     try {
-      final List<RadioStation> loaded = await _service.fetchGospelStations();
+      final List<RadioStation> loaded = (await fetch())
+          .map((RadioStation station) => station.withKind(kind))
+          .toList();
       final Map<String, RadioStation> byId = <String, RadioStation>{
         for (final RadioStation station in loaded) station.id: station,
       };
-      // A saved favorite stays in the list even when the directory stops
-      // listing it, so the user keeps what they chose.
       for (final RadioStation favorite in favorites) {
+        if (favorite.kind != kind) continue;
         byId.putIfAbsent(favorite.id, () => favorite);
       }
 
@@ -163,15 +205,10 @@ class RadioController extends GetxController implements RadioPlayback {
         if (await _store.isKnownBroken(station)) continue;
         offered.add(station);
       }
-      if (generation != _generation) return;
-      stations.assignAll(offered);
-      isOffline.value = false;
-      unawaited(_verifyStreams(generation));
+      return offered;
     } catch (error) {
       errorMessage.value = error.toString();
-      isOffline.value = !(await _hasConnection());
-    } finally {
-      isLoading.value = false;
+      return null;
     }
   }
 
@@ -194,12 +231,17 @@ class RadioController extends GetxController implements RadioPlayback {
     }
   }
 
-  /// Tries every station whose stream has not been proven recently, in
-  /// parallel, and takes out the ones that do not play.
+  /// Tries every station of both sections whose stream has not been proven
+  /// recently, in parallel, and takes out the ones that do not play.
   Future<void> _verifyStreams(int generation) async {
     final List<RadioStation> pending = <RadioStation>[];
-    for (final RadioStation station in stations) {
-      if (!await _store.isKnownPlayable(station)) pending.add(station);
+    for (final RxList<RadioStation> list in <RxList<RadioStation>>[
+      gospelStations,
+      mixedStations,
+    ]) {
+      for (final RadioStation station in list) {
+        if (!await _store.isKnownPlayable(station)) pending.add(station);
+      }
     }
     if (generation != _generation) return;
     if (pending.isEmpty) return;
@@ -217,7 +259,7 @@ class RadioController extends GetxController implements RadioPlayback {
           continue;
         }
         await _store.markUnavailable(station);
-        stations.removeWhere((RadioStation other) => other.id == station.id);
+        _removeStation(station);
       }
     }
 
@@ -284,8 +326,13 @@ class RadioController extends GetxController implements RadioPlayback {
     RadioMediaBridge.notify();
   }
 
+  void _removeStation(RadioStation station) {
+    gospelStations.removeWhere((RadioStation other) => other.id == station.id);
+    mixedStations.removeWhere((RadioStation other) => other.id == station.id);
+  }
+
   Future<void> _dropStation(RadioStation station) async {
-    stations.removeWhere((RadioStation other) => other.id == station.id);
+    _removeStation(station);
     await _store.markUnavailable(station);
   }
 

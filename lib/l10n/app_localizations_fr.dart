@@ -2551,4 +2551,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get radioNeedsInternet =>
       'La radio se lit sur Internet. Connectez-vous à Internet, puis réessayez.';
+
+  @override
+  String get gospelRadio => 'Évangélique';
+
+  @override
+  String get mixedRadio => 'Radios mixtes';
+
+  @override
+  String get noMixedStations =>
+      'Aucune radio mixte n\'est disponible pour le moment.';
 }
