@@ -4635,6 +4635,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications'**
   String get notificationsLabel;
+
+  /// No description provided for @radio.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio'**
+  String get radio;
+
+  /// No description provided for @refreshRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh stations'**
+  String get refreshRadio;
+
+  /// No description provided for @couldNotLoadRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load radio stations'**
+  String get couldNotLoadRadio;
+
+  /// No description provided for @noGospelStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No gospel stations found'**
+  String get noGospelStations;
+
+  /// No description provided for @couldNotPlayRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not play this station'**
+  String get couldNotPlayRadio;
+
+  /// No description provided for @stopRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop radio'**
+  String get stopRadio;
 }
 
 class _AppLocalizationsDelegate

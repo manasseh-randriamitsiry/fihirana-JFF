@@ -1210,5 +1210,11 @@
   "savedHymnsWillAppear": "Les cantiques que vous enregistrez apparaîtront ici.",
   "unableToLoadAdditionalHymns": "Impossible de charger les cantiques supplémentaires",
   "communityHymnsWillAppear": "Les nouveaux cantiques de la communauté apparaîtront ici.",
-  "notificationsLabel": "Notifications"
+  "notificationsLabel": "Notifications",
+  "radio": "Radio",
+  "refreshRadio": "Actualiser les stations",
+  "couldNotLoadRadio": "Impossible de charger les stations de radio",
+  "noGospelStations": "Aucune station évangélique trouvée",
+  "couldNotPlayRadio": "Impossible de lire cette station",
+  "stopRadio": "Arrêter la radio"
 }
