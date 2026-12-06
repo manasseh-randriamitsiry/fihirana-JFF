@@ -231,10 +231,10 @@ class AppLocalizationsMg extends AppLocalizations {
   String get hymnNotDownloaded => 'Tsy mbola tafiditra ny hira';
 
   @override
-  String get addToFavorites => 'Hampiditra amin’ny hira tiana';
+  String get addToFavorites => 'Ampio amin\'ny ankafiziko';
 
   @override
-  String get removeFromFavorites => 'hanaisotra amin’ny hira tiana';
+  String get removeFromFavorites => 'Esory amin\'ny ankafiziko';
 
   @override
   String get shareHymn => 'Hizara hira';
@@ -2505,4 +2505,17 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get stopRadio => 'Ajanona ny radiô';
+
+  @override
+  String get searchRadioHint => 'Hikaroka radiô';
+
+  @override
+  String get noRadioMatches => 'Tsy misy radiô mifanaraka amin\'ny fikarohana';
+
+  @override
+  String get checkingRadio => 'Manamarina ny radiô…';
+
+  @override
+  String get radioNeedsInternet =>
+      'Mila Internet ny fandrenesana radiô. Mifandraisa amin\'ny Internet dia andramo indray.';
 }

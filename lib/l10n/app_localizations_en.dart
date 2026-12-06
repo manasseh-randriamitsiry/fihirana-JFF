@@ -2500,4 +2500,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopRadio => 'Stop radio';
+
+  @override
+  String get searchRadioHint => 'Search a station';
+
+  @override
+  String get noRadioMatches => 'No station matches your search';
+
+  @override
+  String get checkingRadio => 'Checking stations…';
+
+  @override
+  String get radioNeedsInternet =>
+      'Radio is played over the internet. Connect to the internet, then try again.';
 }

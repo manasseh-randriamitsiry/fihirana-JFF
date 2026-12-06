@@ -4671,6 +4671,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop radio'**
   String get stopRadio;
+
+  /// No description provided for @searchRadioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a station'**
+  String get searchRadioHint;
+
+  /// No description provided for @noRadioMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No station matches your search'**
+  String get noRadioMatches;
+
+  /// No description provided for @checkingRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking stations…'**
+  String get checkingRadio;
+
+  /// No description provided for @radioNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio is played over the internet. Connect to the internet, then try again.'**
+  String get radioNeedsInternet;
 }
 
 class _AppLocalizationsDelegate

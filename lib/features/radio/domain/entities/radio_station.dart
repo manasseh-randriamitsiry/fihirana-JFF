@@ -65,6 +65,21 @@ class RadioStation {
     );
   }
 
+  /// The station as the directory described it, so a saved favorite can be
+  /// shown again before the directory answers.
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'stationuuid': id,
+        'name': name,
+        'url': streamUrl,
+        'favicon': faviconUrl ?? '',
+        'tags': tags.join(','),
+        'country': country,
+        'codec': codec,
+        'bitrate': bitrate,
+        'clickcount': clickCount,
+        'lastcheckok': isOnline ? 1 : 0,
+      };
+
   static String? _optional(Object? value) {
     final text = value?.toString().trim() ?? '';
     return text.isEmpty ? null : text;
