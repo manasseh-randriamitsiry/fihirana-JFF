@@ -2520,4 +2520,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationsLabel => 'Notifications';
+
+  @override
+  String get radio => 'Radio';
+
+  @override
+  String get refreshRadio => 'Actualiser les stations';
+
+  @override
+  String get couldNotLoadRadio => 'Impossible de charger les stations de radio';
+
+  @override
+  String get noGospelStations => 'Aucune station évangélique trouvée';
+
+  @override
+  String get couldNotPlayRadio => 'Impossible de lire cette station';
+
+  @override
+  String get stopRadio => 'Arrêter la radio';
+
+  @override
+  String get searchRadioHint => 'Rechercher une station';
+
+  @override
+  String get noRadioMatches => 'Aucune station ne correspond à votre recherche';
+
+  @override
+  String get checkingRadio => 'Vérification des stations…';
+
+  @override
+  String get radioNeedsInternet =>
+      'La radio se lit sur Internet. Connectez-vous à Internet, puis réessayez.';
+
+  @override
+  String get gospelRadio => 'Évangélique';
+
+  @override
+  String get mixedRadio => 'Radios mixtes';
+
+  @override
+  String get noMixedStations =>
+      'Aucune radio mixte n\'est disponible pour le moment.';
 }

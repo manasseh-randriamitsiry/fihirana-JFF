@@ -24,9 +24,12 @@
     <!-- READ_CONTACTS permission - Used for importing device contacts into the app (user-initiated feature) -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
 
+    <!-- Most internet radio streams are still served over plain HTTP; the
+         media stack refuses those unless the app allows cleartext. -->
     <application
         android:label="Fihirana JFF"
         android:name="${applicationName}"
+        android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
         
         <activity
