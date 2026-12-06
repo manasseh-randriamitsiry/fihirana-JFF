@@ -1183,5 +1183,11 @@
     "savedHymnsWillAppear": "Les cantiques que vous enregistrez apparaîtront ici.",
     "unableToLoadAdditionalHymns": "Impossible de charger les cantiques supplémentaires",
     "communityHymnsWillAppear": "Les nouveaux cantiques de la communauté apparaîtront ici.",
-    "notificationsLabel": "Notifications"
+    "notificationsLabel": "Notifications",
+    "radio": "Radio",
+    "refreshRadio": "Havaozina ny radiô",
+    "couldNotLoadRadio": "Tsy afaka naka ny radiô",
+    "noGospelStations": "Tsy misy radiô filazantsara hita",
+    "couldNotPlayRadio": "Tsy afaka nilalao io radiô io",
+    "stopRadio": "Ajanona ny radiô"
 }

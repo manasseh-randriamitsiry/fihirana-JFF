@@ -2482,4 +2482,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsLabel => 'Notifications';
+
+  @override
+  String get radio => 'Radio';
+
+  @override
+  String get refreshRadio => 'Refresh stations';
+
+  @override
+  String get couldNotLoadRadio => 'Could not load radio stations';
+
+  @override
+  String get noGospelStations => 'No gospel stations found';
+
+  @override
+  String get couldNotPlayRadio => 'Could not play this station';
+
+  @override
+  String get stopRadio => 'Stop radio';
 }

@@ -413,6 +413,13 @@ class DrawerWidgetState extends State<DrawerWidget>
                       isActive: currentRoute == '/bible',
                       onTap: () => Get.toNamed('/bible'),
                     ),
+                    _buildDrawerItem(
+                      context: context,
+                      icon: Icons.radio_rounded,
+                      title: l10n.radio,
+                      isActive: currentRoute == '/radio',
+                      onTap: () => Get.toNamed('/radio'),
+                    ),
                     _buildSectionHeader(context, l10n.personal),
                     _buildDrawerItem(
                       context: context,

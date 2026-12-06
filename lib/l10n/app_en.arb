@@ -1210,5 +1210,11 @@
   "savedHymnsWillAppear": "Hymns you save will appear here.",
   "unableToLoadAdditionalHymns": "Unable to load additional hymns",
   "communityHymnsWillAppear": "New community hymns will appear here.",
-  "notificationsLabel": "Notifications"
+  "notificationsLabel": "Notifications",
+  "radio": "Radio",
+  "refreshRadio": "Refresh stations",
+  "couldNotLoadRadio": "Could not load radio stations",
+  "noGospelStations": "No gospel stations found",
+  "couldNotPlayRadio": "Could not play this station",
+  "stopRadio": "Stop radio"
 }

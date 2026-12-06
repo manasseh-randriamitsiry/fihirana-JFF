@@ -2520,4 +2520,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notificationsLabel => 'Notifications';
+
+  @override
+  String get radio => 'Radio';
+
+  @override
+  String get refreshRadio => 'Actualiser les stations';
+
+  @override
+  String get couldNotLoadRadio => 'Impossible de charger les stations de radio';
+
+  @override
+  String get noGospelStations => 'Aucune station évangélique trouvée';
+
+  @override
+  String get couldNotPlayRadio => 'Impossible de lire cette station';
+
+  @override
+  String get stopRadio => 'Arrêter la radio';
 }

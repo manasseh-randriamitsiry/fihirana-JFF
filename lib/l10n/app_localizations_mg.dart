@@ -2487,4 +2487,22 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get notificationsLabel => 'Notifications';
+
+  @override
+  String get radio => 'Radio';
+
+  @override
+  String get refreshRadio => 'Havaozina ny radiô';
+
+  @override
+  String get couldNotLoadRadio => 'Tsy afaka naka ny radiô';
+
+  @override
+  String get noGospelStations => 'Tsy misy radiô filazantsara hita';
+
+  @override
+  String get couldNotPlayRadio => 'Tsy afaka nilalao io radiô io';
+
+  @override
+  String get stopRadio => 'Ajanona ny radiô';
 }
