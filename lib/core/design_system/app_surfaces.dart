@@ -69,6 +69,12 @@ class AppSurfaces extends ThemeExtension<AppSurfaces> {
     final Color ruleFirm = _mix(paper, ink, dark ? 0.32 : 0.26);
     final Color accentSoft = _mix(paper, scheme.primary, dark ? 0.22 : 0.14);
 
+    // The accent is both an ink and a fill, so it has to work in both roles:
+    // legible against the page when it sets a link, and dark or light enough
+    // that a label sits on it at 4.5:1. A bright palette colour clears neither
+    // untouched, which is why this is derived rather than passed through.
+    final Color accent = _accentFill(scheme.primary, paper, ink);
+
     return AppSurfaces(
       paper: paper,
       paper2: paper2,
@@ -79,11 +85,13 @@ class AppSurfaces extends ThemeExtension<AppSurfaces> {
       muted: muted,
       rule: rule,
       ruleFirm: ruleFirm,
-      accent: scheme.primary,
+      accent: accent,
       accentInk: scheme.onPrimary,
       accentSoft: accentSoft,
-      focus: _contrastPair(scheme.primary, paper, scheme.primary, 3),
-      onAccent: _bestInk(scheme.primary, paper),
+      // The fallback used to be the probe itself, so a low-contrast accent kept
+      // its own value and the ring vanished into the page. Mix toward the ink.
+      focus: _contrastPair(scheme.primary, paper, ink, 3),
+      onAccent: _bestInk(accent, paper),
       isDark: dark,
     );
   }
@@ -94,6 +102,11 @@ class AppSurfaces extends ThemeExtension<AppSurfaces> {
 
   /// A fill for a row that is selected, hovered or pressed.
   Color get pressed => _mix(paper, ink, isDark ? 0.10 : 0.05);
+
+  /// The accent fill under a finger: one step deeper than [accent], so a
+  /// pressed capsule reads without moving its label.
+  Color get accentPressed =>
+      Color.alphaBlend(ink.withValues(alpha: isDark ? 0.18 : 0.14), accent);
 
   /// The depth of a floating touch control, the one element allowed to lift.
   List<BoxShadow> get floatShadow => [
@@ -165,6 +178,21 @@ class AppSurfaces extends ThemeExtension<AppSurfaces> {
 
   static Color _mix(Color base, Color over, double amount) =>
       Color.alphaBlend(over.withValues(alpha: amount), base);
+
+  /// The accent as it is actually drawn: pushed toward the page's ink until it
+  /// clears 4.5:1 against the page *and* carries a 4.5:1 label. Hue is kept —
+  /// it is the same colour, at the weight a readable control needs.
+  static Color _accentFill(Color seed, Color paper, Color ink) {
+    Color fill = seed;
+    for (int i = 0; i < 24; i++) {
+      final Color label = _bestInk(fill, paper);
+      if (_ratio(fill, paper) >= 4.5 && _ratio(label, fill) >= 4.5) {
+        return fill;
+      }
+      fill = _mix(fill, ink, 0.10);
+    }
+    return fill;
+  }
 
   static Color _shiftLightness(Color color, double delta) {
     final HSLColor hsl = HSLColor.fromColor(color);

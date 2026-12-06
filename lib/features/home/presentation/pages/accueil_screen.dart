@@ -20,6 +20,7 @@ import 'package:fihirana/features/hymn/presentation/controllers/hymn_controller.
 import 'package:fihirana/features/hymn/presentation/widgets/hymn_list_item.dart';
 import 'package:fihirana/features/hymn/presentation/widgets/hymn_search_field.dart';
 import 'package:fihirana/features/home/presentation/widgets/accueil_action_widgets.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/shared/widgets/common/simple_language_picker.dart';
@@ -180,11 +181,11 @@ class _AccueilScreenState extends State<AccueilScreen> {
       title: context.translate((l) => l.appTitleShort),
       largeTitle: true,
       leading: widget.showMenuButton
-          ? IconButton(
+          ? AppIconButton(
               key: const ValueKey('menu_button'),
               tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
               onPressed: widget.openDrawer,
-              icon: const Icon(Icons.menu_rounded),
+              icon: Icons.menu_rounded,
             )
           : null,
       actions: [
@@ -256,9 +257,11 @@ class _AccueilScreenState extends State<AccueilScreen> {
                   icon: Icons.music_off_rounded,
                   title: context.translate((l) => l.noHymnsFound),
                   message: context.translate((l) => l.tryAdjustingSearchTerms),
-                  action: TextButton(
+                  action: AppButton(
+                    label: context.translate((l) => l.clearSearch),
+                    tone: AppButtonTone.plain,
+                    size: AppButtonSize.small,
                     onPressed: _hymnController.searchController.clear,
-                    child: Text(context.translate((l) => l.clearSearch)),
                   ),
                 );
               }

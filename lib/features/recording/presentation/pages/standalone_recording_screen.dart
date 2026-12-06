@@ -14,6 +14,7 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/constants/app_dimensions.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class StandaloneRecordingScreen extends StatefulWidget {
   const StandaloneRecordingScreen({super.key});
@@ -234,19 +235,18 @@ class _StandaloneRecordingScreenState extends State<StandaloneRecordingScreen> {
           backgroundColor: backgroundColor,
           elevation: 0,
           scrolledUnderElevation: 0,
-          leading: IconButton(
-            icon: Icon(Icons.close, color: iconColor),
+          leading: AppIconButton(
+            icon: Icons.close,
+            foregroundColor: iconColor,
             onPressed: () => Get.back(),
           ),
           title: const Text('Enregistrement'),
           actions: [
-            IconButton(
-              icon: Icon(
-                _showHymnList
-                    ? Icons.keyboard_arrow_up
-                    : Icons.keyboard_arrow_down,
-                color: iconColor,
-              ),
+            AppIconButton(
+              icon: _showHymnList
+                  ? Icons.keyboard_arrow_up
+                  : Icons.keyboard_arrow_down,
+              foregroundColor: iconColor,
               onPressed: () {
                 setState(() {
                   _showHymnList = !_showHymnList;

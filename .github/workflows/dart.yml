@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-java@v3
         with:
           distribution: 'zulu'
+          # AGP 9.3 lint links against JDK 21 APIs (List.removeLast), so 17
+          # crashes lintVitalAnalyzeRelease on the plugin modules.
           # The lint bundled with AGP calls JDK 21 APIs (List.removeLast) while
           # analysing plugins, so a 17 runner crashes lintVitalAnalyzeRelease.
           java-version: '21'
@@ -57,6 +59,16 @@ jobs:
 
       - name: Disable Flutter Analytics
         run: flutter config --no-analytics
+
+      # ----------------------
+      # Design guard
+      # ----------------------
+      # The design system is only real if widgets name roles, not values. This
+      # fails a pull request that adds a raw colour, font size, radius, family
+      # or a direct controller colour read; existing counts are allowed by
+      # tool/design_baseline.json and may only go down.
+      - name: Design guard
+        run: dart run tool/design_guard.dart
 
       # ----------------------
       # Generate App Icons

@@ -5,6 +5,12 @@ import 'package:fihirana/shared/widgets/common/notification_styles.dart';
 class DailyVerseNotificationBuilder {
   static const int notificationId = 100;
 
+  /// The verse pinned on the lock screen. A separate id from the scheduled
+  /// reminder so the two never replace each other.
+  static const int lockScreenNotificationId = 102;
+
+  static const String lockScreenChannelKey = 'daily_verse_lock_channel';
+
   static Future<void> scheduleDailyVerse({
     required String reference,
     required String text,
@@ -56,6 +62,44 @@ class DailyVerseNotificationBuilder {
 
   static Future<void> cancelDailyVerseNotifications() async {
     await AwesomeNotifications().cancel(notificationId);
+  }
+
+  /// Keeps today's verse on the lock screen.
+  ///
+  /// Ongoing and undismissable so it is still readable after the phone has
+  /// been locked for hours; the daily verse switch cancels it, and the silent
+  /// channel means it never makes a sound or wakes the screen. Android shows
+  /// a public notification in full on the lock screen, which is why this one
+  /// does not use the private default.
+  static Future<void> showOnLockScreen({
+    required String reference,
+    required String text,
+    required String book,
+    required int chapter,
+    required int verse,
+  }) async {
+    final content = NotificationLayouts.createBigTextNotification(
+      id: lockScreenNotificationId,
+      channelKey: lockScreenChannelKey,
+      title: '📖 $reference',
+      body: text,
+      summary: 'Andininy ho an\'ny andro',
+      category: NotificationCategory.Reminder,
+      locked: true,
+      autoDismissible: false,
+      additionalPayload: {
+        'book': book,
+        'chapter': chapter.toString(),
+        'verse': verse.toString(),
+        'type': 'daily_verse',
+      },
+    );
+
+    await AwesomeNotifications().createNotification(content: content);
+  }
+
+  static Future<void> cancelLockScreenVerse() async {
+    await AwesomeNotifications().cancel(lockScreenNotificationId);
   }
 
   static Future<void> sendTestNotification({

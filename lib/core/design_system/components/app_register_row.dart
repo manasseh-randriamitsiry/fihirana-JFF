@@ -88,7 +88,9 @@ class AppRegisterRow extends StatelessWidget {
           onLongPress: onLongPress,
           hoverColor: s.pressed,
           focusColor: s.focus.withValues(alpha: 0.18),
-          splashColor: s.accent.withValues(alpha: 0.10),
+          // A list row dims under the finger; a ripple belongs to a Material
+          // card, not to a platform list.
+          splashFactory: NoSplash.splashFactory,
           highlightColor: s.pressed,
           // The ink has to follow the corner, or a tapped row shows a square.
           customBorder: grouped ? null : _ink,

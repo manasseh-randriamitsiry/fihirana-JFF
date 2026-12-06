@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:fihirana/app/theme/font_controller.dart';
@@ -13,7 +14,7 @@ class FontPickerWidget extends StatelessWidget {
 
   // Method to show the font picker as a bottom sheet
   static void showFontPicker(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,

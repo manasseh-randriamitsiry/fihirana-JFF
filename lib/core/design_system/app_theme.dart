@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
 import 'package:fihirana/core/design_system/app_typography.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 /// The single theme recipe. Every surface, control and rule in the app is
 /// declared here once, from [AppSurfaces] and [AppTypography]; a screen that
@@ -15,6 +16,10 @@ import 'package:fihirana/core/design_system/app_typography.dart';
 /// The corner ladder, so every shape in the theme is a compile-time constant.
 const BorderRadius _control =
     BorderRadius.all(Radius.circular(AppScale.radiusControl));
+
+/// The capsule a touch control wears on the platforms this app is imitating:
+/// a wide button and a square icon target both read as a pill or a circle.
+const OutlinedBorder _pill = StadiumBorder();
 const BorderRadius _row = BorderRadius.all(Radius.circular(AppScale.radiusRow));
 const BorderRadius _surface =
     BorderRadius.all(Radius.circular(AppScale.radiusSurface));
@@ -26,6 +31,22 @@ const BorderRadius _sheetTop =
     BorderRadius.vertical(top: Radius.circular(AppScale.radiusSheet));
 const BorderRadius _drawerRight =
     BorderRadius.horizontal(right: Radius.circular(AppScale.radiusSurface));
+
+/// The wash a control shows while hovered, focused or pressed: a light film of
+/// its own ink, never a ripple that travels across the control.
+WidgetStateProperty<Color?> _overlay(Color ink) =>
+    WidgetStateProperty.resolveWith((Set<WidgetState> states) {
+      if (states.contains(WidgetState.pressed)) {
+        return ink.withValues(alpha: 0.16);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return ink.withValues(alpha: 0.12);
+      }
+      if (states.contains(WidgetState.hovered)) {
+        return ink.withValues(alpha: 0.08);
+      }
+      return null;
+    });
 
 ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
   final AppSurfaces s = AppSurfaces.from(scheme);
@@ -44,12 +65,18 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
     scaffoldBackgroundColor: s.paper,
     canvasColor: s.paper,
     primaryColor: s.accent,
-    splashFactory: InkRipple.splashFactory,
+    // The press language is gather-and-fade (see AppPressable): a ripple
+    // travelling across a control is the one feedback this system does not use,
+    // including for the Material widgets that are not AppPressable.
+    splashFactory: NoSplash.splashFactory,
     highlightColor: s.pressed,
     hoverColor: s.pressed,
     focusColor: s.focus.withValues(alpha: 0.32),
     shadowColor: s.ink.withValues(alpha: 0.12),
     dividerColor: s.rule,
+    // Every route, including a MaterialPageRoute pushed from a plugin or a
+    // dialog's parent, travels on the platform's push curve.
+    pageTransitionsTheme: appPageTransitionsTheme,
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: s.focus,
       selectionColor: s.accentSoft,
@@ -202,7 +229,10 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
         elevation: 0,
         shadowColor: Colors.transparent,
         textStyle: type.labelLarge,
-        shape: const RoundedRectangleBorder(borderRadius: _control),
+        shape: _pill,
+      ).copyWith(
+        overlayColor: _overlay(s.onAccent),
+        animationDuration: AppScale.durShort,
       ),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -218,7 +248,10 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
         elevation: 0,
         shadowColor: Colors.transparent,
         textStyle: type.labelLarge,
-        shape: const RoundedRectangleBorder(borderRadius: _control),
+        shape: _pill,
+      ).copyWith(
+        overlayColor: _overlay(s.onAccent),
+        animationDuration: AppScale.durShort,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -232,7 +265,10 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
         disabledForegroundColor: s.muted,
         elevation: 0,
         textStyle: type.labelLarge,
-        shape: const RoundedRectangleBorder(borderRadius: _control),
+        shape: _pill,
+      ).copyWith(
+        overlayColor: _overlay(s.ink),
+        animationDuration: AppScale.durShort,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
@@ -245,7 +281,10 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
         alignment: Alignment.center,
         tapTargetSize: MaterialTapTargetSize.padded,
         textStyle: type.labelLarge,
-        shape: const RoundedRectangleBorder(borderRadius: _control),
+        shape: _pill,
+      ).copyWith(
+        overlayColor: _overlay(s.accent),
+        animationDuration: AppScale.durShort,
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
@@ -255,7 +294,10 @@ ThemeData buildFihiranaTheme(ColorScheme scheme, {String? bodyFamily}) {
         padding: const EdgeInsets.all(AppScale.space8),
         tapTargetSize: MaterialTapTargetSize.padded,
         highlightColor: s.pressed,
-        shape: const RoundedRectangleBorder(borderRadius: _control),
+        shape: _pill,
+      ).copyWith(
+        overlayColor: _overlay(s.ink),
+        animationDuration: AppScale.durShort,
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(

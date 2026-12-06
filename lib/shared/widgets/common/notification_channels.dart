@@ -16,6 +16,7 @@ class NotificationChannelBuilder {
           _createAnnouncementChannel(),
           _createHymnDownloadChannel(),
           _createDailyVerseChannel(),
+          _createLockScreenVerseChannel(),
         ],
         debug: kDebugMode,
       );
@@ -96,6 +97,26 @@ class NotificationChannelBuilder {
       defaultPrivacy: NotificationPrivacy.Public,
       ledOnMs: 1000,
       ledOffMs: 500,
+    );
+  }
+
+  /// Silent, ongoing channel for the verse that sits on the lock screen.
+  /// Low importance keeps it out of the way: no sound, no peek, but still
+  /// visible in the shade and on the lock screen.
+  static NotificationChannel _createLockScreenVerseChannel() {
+    return NotificationChannel(
+      channelKey: 'daily_verse_lock_channel',
+      channelName: 'Andininy amin\'ny efijery mihidy',
+      channelDescription:
+          'Mampiseho ny andininy androany eo amin\'ny efijery mihidy',
+      importance: NotificationImportance.Low,
+      channelShowBadge: false,
+      playSound: false,
+      enableVibration: false,
+      onlyAlertOnce: true,
+      locked: false,
+      defaultPrivacy: NotificationPrivacy.Public,
+      icon: 'resource://mipmap/ic_launcher',
     );
   }
 

@@ -1,0 +1,410 @@
+{
+  "lib/app/theme/font_controller.dart": {
+    "raw-color": 4
+  },
+  "lib/core/error/error_handler.dart": {
+    "raw-color": 4
+  },
+  "lib/core/utils/screen_util.dart": {
+    "raw-color": 6
+  },
+  "lib/core/utils/snackbar_utility.dart": {
+    "raw-color": 9
+  },
+  "lib/features/admin/presentation/pages/user_management_screen.dart": {
+    "raw-font-size": 2
+  },
+  "lib/features/admin/presentation/widgets/admin_dashboard_widget.dart": {
+    "controller-role": 3,
+    "raw-font-size": 4,
+    "raw-color": 10
+  },
+  "lib/features/admin/presentation/widgets/admin_stat_tile_widget.dart": {
+    "raw-font-size": 3
+  },
+  "lib/features/admin/presentation/widgets/stat_tile_widget.dart": {
+    "raw-font-size": 3
+  },
+  "lib/features/announcement/presentation/widgets/announcement_form_widget.dart": {
+    "raw-font-size": 2
+  },
+  "lib/features/audio/presentation/widgets/lightweight_audio_player_widget.dart": {
+    "controller-role": 15,
+    "raw-font-size": 4
+  },
+  "lib/features/audio/presentation/widgets/recording_mini_player.dart": {
+    "controller-role": 2,
+    "raw-color": 7,
+    "raw-font-size": 3,
+    "raw-font-family": 1
+  },
+  "lib/features/bible/presentation/pages/bible_highlights_page.dart": {
+    "raw-color": 7
+  },
+  "lib/features/bible/presentation/pages/bible_reader_screen.dart": {
+    "raw-font-family": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/bible/presentation/pages/bible_reader_screen_optimized.dart": {
+    "controller-role": 20,
+    "raw-font-size": 3,
+    "raw-color": 5
+  },
+  "lib/features/bible/presentation/pages/bible_share_composer_screen.dart": {
+    "raw-color": 11
+  },
+  "lib/features/bible/presentation/widgets/bible_book_item_widget.dart": {
+    "controller-role": 4,
+    "raw-font-family": 1,
+    "raw-font-size": 2
+  },
+  "lib/features/bible/presentation/widgets/bible_chapter_grid_widget.dart": {
+    "controller-role": 3,
+    "raw-font-family": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/bible/presentation/widgets/bible_selection_action_bar_widget.dart": {
+    "raw-font-size": 1
+  },
+  "lib/features/bible/presentation/widgets/bible_settings_bottom_sheet_widget.dart": {
+    "raw-font-family": 1,
+    "raw-font-size": 3
+  },
+  "lib/features/bible/presentation/widgets/bible_verse_item_widget.dart": {
+    "raw-color": 9,
+    "controller-role": 3,
+    "raw-font-family": 2,
+    "raw-font-size": 2
+  },
+  "lib/features/bible/presentation/widgets/bible_verse_item_widget_optimized.dart": {
+    "raw-font-size": 2
+  },
+  "lib/features/bible/presentation/widgets/bible_verse_selection_sheet.dart": {
+    "raw-font-size": 8
+  },
+  "lib/features/bible/presentation/widgets/reader_widgets.dart": {
+    "raw-color": 1,
+    "controller-role": 3,
+    "raw-font-family": 1
+  },
+  "lib/features/contact/presentation/pages/location_picker_screen.dart": {
+    "controller-role": 4
+  },
+  "lib/features/contact/presentation/widgets/contact_import_dialog_widget.dart": {
+    "controller-role": 21,
+    "raw-color": 2,
+    "raw-font-size": 5
+  },
+  "lib/features/contact/presentation/widgets/contact_location_picker_widgets.dart": {
+    "controller-role": 8,
+    "raw-color": 4,
+    "raw-font-size": 2
+  },
+  "lib/features/contact/presentation/widgets/contact_picker_dialog_widget.dart": {
+    "controller-role": 19,
+    "raw-color": 3
+  },
+  "lib/features/contact/presentation/widgets/contact_search_result_widget.dart": {
+    "controller-role": 8,
+    "raw-font-size": 3
+  },
+  "lib/features/history/presentation/widgets/history_dialogs.dart": {
+    "controller-role": 4
+  },
+  "lib/features/home/presentation/widgets/accueil_action_widgets.dart": {
+    "controller-role": 2
+  },
+  "lib/features/home/presentation/widgets/home_screen_widgets.dart": {
+    "controller-role": 3,
+    "raw-font-size": 1
+  },
+  "lib/features/hymn/presentation/controllers/hymn_controller.dart": {
+    "raw-color": 2
+  },
+  "lib/features/hymn/presentation/pages/create_hymn_page.dart": {
+    "raw-font-size": 5
+  },
+  "lib/features/hymn/presentation/pages/hymn_detail_screen.dart": {
+    "raw-color": 1
+  },
+  "lib/features/intro/presentation/controllers/onboarding_auth_controller.dart": {
+    "raw-color": 3
+  },
+  "lib/features/intro/presentation/controllers/splash_controller.dart": {
+    "raw-color": 2
+  },
+  "lib/features/intro/presentation/pages/app_bootstrap.dart": {
+    "controller-role": 4
+  },
+  "lib/features/intro/presentation/pages/pages/language_selection_page.dart": {
+    "raw-font-size": 1
+  },
+  "lib/features/intro/presentation/widgets/agreement_checkbox_widget.dart": {
+    "raw-color": 10,
+    "raw-font-size": 1
+  },
+  "lib/features/intro/presentation/widgets/google_sign_in_button_widget.dart": {
+    "raw-color": 3,
+    "raw-font-size": 1
+  },
+  "lib/features/intro/presentation/widgets/google_user_info_widget.dart": {
+    "raw-color": 7,
+    "raw-font-size": 3
+  },
+  "lib/features/intro/presentation/widgets/intro_card_widget.dart": {
+    "raw-color": 2
+  },
+  "lib/features/intro/presentation/widgets/language_selection_widget.dart": {
+    "raw-color": 8,
+    "raw-font-size": 2
+  },
+  "lib/features/intro/presentation/widgets/permission_request_dialog.dart": {
+    "controller-role": 16,
+    "raw-color": 1
+  },
+  "lib/features/intro/presentation/widgets/splash_widgets.dart": {
+    "controller-role": 4,
+    "raw-color": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/intro/presentation/widgets/terms_and_conditions_widget.dart": {
+    "raw-font-size": 2,
+    "raw-color": 3
+  },
+  "lib/features/intro/presentation/widgets/username_input_widget.dart": {
+    "raw-font-size": 1,
+    "raw-color": 2
+  },
+  "lib/features/playlist/presentation/widgets/add_to_playlist_sheet.dart": {
+    "controller-role": 5,
+    "raw-color": 6,
+    "raw-font-size": 5
+  },
+  "lib/features/recording/data/services/recording_service.dart": {
+    "raw-color": 6
+  },
+  "lib/features/recording/presentation/controllers/recording_auth_manager.dart": {
+    "raw-color": 13
+  },
+  "lib/features/recording/presentation/controllers/recording_controller.dart": {
+    "raw-color": 21
+  },
+  "lib/features/recording/presentation/controllers/recording_drive_sync_manager.dart": {
+    "raw-color": 4
+  },
+  "lib/features/recording/presentation/controllers/recording_file_manager.dart": {
+    "raw-color": 16
+  },
+  "lib/features/recording/presentation/controllers/recording_operations_manager.dart": {
+    "raw-color": 42
+  },
+  "lib/features/recording/presentation/controllers/recording_publishing_manager.dart": {
+    "raw-color": 16
+  },
+  "lib/features/recording/presentation/pages/recording_manager_screen.dart": {
+    "raw-font-size": 4
+  },
+  "lib/features/recording/presentation/pages/standalone_recording_screen.dart": {
+    "raw-font-size": 1
+  },
+  "lib/features/recording/presentation/widgets/recording_card.dart": {
+    "controller-role": 7,
+    "raw-color": 1,
+    "raw-font-size": 3,
+    "raw-font-family": 1
+  },
+  "lib/features/recording/presentation/widgets/recording_close_confirmation.dart": {
+    "controller-role": 7,
+    "raw-color": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/recording/presentation/widgets/recording_controls.dart": {
+    "raw-color": 6,
+    "controller-role": 2
+  },
+  "lib/features/recording/presentation/widgets/recording_countdown.dart": {
+    "raw-font-size": 1,
+    "controller-role": 1
+  },
+  "lib/features/recording/presentation/widgets/recording_fab.dart": {
+    "controller-role": 1,
+    "raw-color": 3
+  },
+  "lib/features/recording/presentation/widgets/recording_overlay.dart": {
+    "raw-color": 7
+  },
+  "lib/features/recording/presentation/widgets/recording_save_dialog.dart": {
+    "controller-role": 3,
+    "raw-color": 25,
+    "raw-font-size": 3
+  },
+  "lib/features/recording/presentation/widgets/recording_save_dialog_widget.dart": {
+    "controller-role": 2,
+    "raw-color": 1
+  },
+  "lib/features/recording/presentation/widgets/recording_upload_dialog.dart": {
+    "controller-role": 4,
+    "raw-color": 14,
+    "raw-font-size": 2
+  },
+  "lib/features/recording/presentation/widgets/recording_waveform.dart": {
+    "controller-role": 2
+  },
+  "lib/features/recording/presentation/widgets/save_dialog_actions.dart": {
+    "raw-color": 6,
+    "controller-role": 1
+  },
+  "lib/features/recording/presentation/widgets/save_dialog_drive_upload.dart": {
+    "raw-color": 6
+  },
+  "lib/features/recording/presentation/widgets/save_dialog_header.dart": {
+    "raw-color": 3,
+    "raw-font-size": 1
+  },
+  "lib/features/recording/presentation/widgets/save_dialog_name_input.dart": {
+    "raw-color": 6,
+    "raw-font-size": 1
+  },
+  "lib/features/recording/presentation/widgets/save_dialog_privacy_toggle.dart": {
+    "raw-color": 6,
+    "raw-font-size": 1
+  },
+  "lib/features/recording/presentation/widgets/tile/recording_tile_deleted.dart": {
+    "controller-role": 9,
+    "raw-color": 10,
+    "raw-font-size": 7
+  },
+  "lib/features/recording/presentation/widgets/tile/recording_tile_dialogs.dart": {
+    "controller-role": 22,
+    "raw-color": 29,
+    "raw-font-size": 7
+  },
+  "lib/features/recording/presentation/widgets/tile/recording_tile_info.dart": {
+    "raw-font-size": 4
+  },
+  "lib/features/recording/presentation/widgets/tile/recording_tile_menu.dart": {
+    "raw-font-size": 9
+  },
+  "lib/features/settings/presentation/widgets/audio_cache_dialog.dart": {
+    "controller-role": 12,
+    "raw-font-size": 7,
+    "raw-color": 1
+  },
+  "lib/features/settings/presentation/widgets/audio_cache_dialog_widget.dart": {
+    "controller-role": 7,
+    "raw-color": 1
+  },
+  "lib/features/settings/presentation/widgets/settings_card.dart": {
+    "controller-role": 4,
+    "raw-font-size": 1
+  },
+  "lib/features/settings/presentation/widgets/settings_card_widget.dart": {
+    "raw-color": 1,
+    "controller-role": 6,
+    "raw-font-size": 1
+  },
+  "lib/features/settings/presentation/widgets/settings_section_header.dart": {
+    "controller-role": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/settings/presentation/widgets/settings_section_header_widget.dart": {
+    "controller-role": 1,
+    "raw-font-size": 1
+  },
+  "lib/features/settings/presentation/widgets/settings_widgets.dart": {
+    "controller-role": 7,
+    "raw-font-size": 2,
+    "raw-color": 1
+  },
+  "lib/features/settings/presentation/widgets/update_checker_widget.dart": {
+    "raw-color": 7
+  },
+  "lib/features/settings/presentation/widgets/update_dialog.dart": {
+    "raw-color": 3
+  },
+  "lib/shared/widgets/animations/rive_animation_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/animations/success_animation_dialog.dart": {
+    "raw-color": 4,
+    "raw-font-size": 1
+  },
+  "lib/shared/widgets/animations/success_check_animation.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/app_toggle.dart": {
+    "controller-role": 4,
+    "raw-color": 5
+  },
+  "lib/shared/widgets/common/audio_snackbars.dart": {
+    "raw-color": 4
+  },
+  "lib/shared/widgets/common/auth_snackbars.dart": {
+    "raw-color": 6
+  },
+  "lib/shared/widgets/common/banned_page.dart": {
+    "raw-color": 17,
+    "raw-font-size": 6
+  },
+  "lib/shared/widgets/common/btn_widget.dart": {
+    "raw-font-size": 1
+  },
+  "lib/shared/widgets/common/color_picker_widget.dart": {
+    "raw-color": 2,
+    "controller-role": 8
+  },
+  "lib/shared/widgets/common/confirm_delete_dialog.dart": {
+    "controller-role": 3
+  },
+  "lib/shared/widgets/common/contact_snackbars.dart": {
+    "raw-color": 4
+  },
+  "lib/shared/widgets/common/custom_snackbar.dart": {
+    "raw-color": 5
+  },
+  "lib/shared/widgets/common/download_notification.dart": {
+    "raw-color": 2
+  },
+  "lib/shared/widgets/common/empty_state_widget.dart": {
+    "controller-role": 3,
+    "raw-font-size": 1
+  },
+  "lib/shared/widgets/common/feature_item_widget.dart": {
+    "raw-font-size": 1,
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/font_picker_widget.dart": {
+    "controller-role": 18,
+    "raw-font-size": 3,
+    "raw-color": 3
+  },
+  "lib/shared/widgets/common/language_selector_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/loading_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/maps_snackbars.dart": {
+    "raw-color": 3
+  },
+  "lib/shared/widgets/common/now_playing_button_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/skeleton_admin_list.dart": {
+    "controller-role": 7
+  },
+  "lib/shared/widgets/common/skeleton_user_list.dart": {
+    "controller-role": 17
+  },
+  "lib/shared/widgets/common/translated_text_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/common/update_button_widget.dart": {
+    "raw-color": 1
+  },
+  "lib/shared/widgets/navigation/context_aware_fab.dart": {
+    "controller-role": 9,
+    "raw-color": 10,
+    "raw-font-size": 2
+  }
+}

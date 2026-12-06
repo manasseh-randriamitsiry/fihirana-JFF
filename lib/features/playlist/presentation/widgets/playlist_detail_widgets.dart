@@ -5,6 +5,7 @@ import 'package:fihirana/features/hymn/domain/entities/hymn.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 
 class PlaylistHymnItem extends StatelessWidget {
@@ -30,13 +31,10 @@ class PlaylistHymnItem extends StatelessWidget {
         figure: hymn.number.toString(),
         title: hymn.title,
         onTap: onTap,
-        trailing: IconButton(
+        trailing: AppIconButton(
           tooltip: AppLocalizations.of(context).delete,
-          icon: Icon(
-            Icons.remove_circle_outline_rounded,
-            color: colors.error,
-            size: AppScale.iconLg,
-          ),
+          icon: Icons.remove_circle_outline_rounded,
+          foregroundColor: colors.error,
           onPressed: onRemove,
         ),
       ),
