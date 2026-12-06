@@ -2482,4 +2482,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsLabel => 'Notifications';
+
+  @override
+  String get radio => 'Radio';
+
+  @override
+  String get refreshRadio => 'Refresh stations';
+
+  @override
+  String get couldNotLoadRadio => 'Could not load radio stations';
+
+  @override
+  String get noGospelStations => 'No gospel stations found';
+
+  @override
+  String get couldNotPlayRadio => 'Could not play this station';
+
+  @override
+  String get stopRadio => 'Stop radio';
+
+  @override
+  String get searchRadioHint => 'Search a station';
+
+  @override
+  String get noRadioMatches => 'No station matches your search';
+
+  @override
+  String get checkingRadio => 'Checking stations…';
+
+  @override
+  String get radioNeedsInternet =>
+      'Radio is played over the internet. Connect to the internet, then try again.';
+
+  @override
+  String get gospelRadio => 'Gospel';
+
+  @override
+  String get mixedRadio => 'Mixed radio';
+
+  @override
+  String get noMixedStations => 'No mixed station is available right now.';
 }

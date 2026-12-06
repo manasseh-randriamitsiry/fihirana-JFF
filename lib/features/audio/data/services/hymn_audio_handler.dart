@@ -6,6 +6,8 @@ import 'package:just_audio/just_audio.dart' as just_audio;
 
 import 'package:fihirana/core/utils/home_widget_service.dart';
 import 'package:fihirana/features/hymn/domain/entities/hymn.dart';
+import 'package:fihirana/features/radio/data/services/radio_media_bridge.dart';
+import 'package:fihirana/features/radio/domain/entities/radio_station.dart';
 import 'audio_service.dart' as app_audio;
 
 /// Bridges the app's single [app_audio.AudioService] to Android's media
@@ -28,12 +30,20 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
       _publishPlaybackState(_audioService.player.playerState);
     });
 
+    // The radio shares this one session: Android keeps a single notification,
+    // so whichever source is playing announces itself here.
+    _radioSubscription = RadioMediaBridge.changes.listen((_) {
+      _publishMediaItem();
+      _publishPlaybackState(_audioService.player.playerState);
+    });
+
     _publishQueue();
     _publishMediaItem();
     _publishPlaybackState(_audioService.player.playerState);
   }
 
   final app_audio.AudioService _audioService;
+  late final StreamSubscription<RadioPlayback?> _radioSubscription;
   late final Worker _hymnWorker;
   late final Worker _playlistWorker;
   late final StreamSubscription<just_audio.PlayerState>
@@ -63,6 +73,27 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
   }
 
   void _publishMediaItem() {
+    final RadioStation? station = RadioMediaBridge.active?.radioStation;
+    if (station != null) {
+      final String artist = station.country.isNotEmpty
+          ? station.country
+          : station.tags.take(2).join(' · ');
+      final Uri? art = station.faviconUrl == null
+          ? null
+          : Uri.tryParse(station.faviconUrl!);
+      final item = media.MediaItem(
+        id: 'radio:${station.id}',
+        album: 'Fihirana JFF',
+        title: station.name,
+        artist: artist.isEmpty ? 'Fihirana JFF' : artist,
+        artUri: art,
+      );
+      if (_lastMediaItem?.id == item.id) return;
+      _lastMediaItem = item;
+      mediaItem.add(item);
+      return;
+    }
+
     final hymn = _audioService.currentHymn;
     if (hymn == null || _audioService.currentPlayingHymnId.isEmpty) {
       _lastMediaItem = null;
@@ -83,6 +114,29 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
   }
 
   void _publishPlaybackState(just_audio.PlayerState state) {
+    final RadioPlayback? radio = RadioMediaBridge.active;
+    if (radio?.radioStation != null) {
+      playbackState.add(
+        media.PlaybackState(
+          controls: <media.MediaControl>[
+            radio!.radioIsPlaying
+                ? media.MediaControl.pause
+                : media.MediaControl.play,
+            media.MediaControl.stop,
+          ],
+          androidCompactActionIndices: const <int>[0, 1],
+          // A live stream has no timeline to scrub, so only playing state is
+          // published.
+          processingState: radio.radioIsBuffering
+              ? media.AudioProcessingState.buffering
+              : media.AudioProcessingState.ready,
+          playing: radio.radioIsPlaying,
+          updatePosition: Duration.zero,
+        ),
+      );
+      return;
+    }
+
     final hasCurrentHymn = _audioService.currentPlayingHymnId.isNotEmpty;
     final isCompleted =
         state.processingState == just_audio.ProcessingState.completed;
@@ -152,23 +206,46 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
     }
   }
 
+  /// The radio, when it is the source Android is showing.
+  RadioPlayback? get _radio =>
+      RadioMediaBridge.active?.radioStation == null
+          ? null
+          : RadioMediaBridge.active;
+
   @override
   Future<void> play() async {
+    final RadioPlayback? radio = _radio;
+    if (radio != null) {
+      await radio.playFromSession();
+      return;
+    }
     unawaited(_audioService.resume());
   }
 
   @override
   Future<void> pause() async {
+    final RadioPlayback? radio = _radio;
+    if (radio != null) {
+      await radio.pauseFromSession();
+      return;
+    }
     await _audioService.pause();
   }
 
   @override
   Future<void> stop() async {
+    final RadioPlayback? radio = _radio;
+    if (radio != null) {
+      await radio.stopFromSession();
+      return;
+    }
     await _audioService.stop();
   }
 
   @override
   Future<void> skipToNext() async {
+    // A live stream has no next track.
+    if (_radio != null) return;
     if (_audioService.canGoNext) {
       unawaited(_audioService.playNext());
     }
@@ -176,6 +253,7 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
 
   @override
   Future<void> skipToPrevious() async {
+    if (_radio != null) return;
     if (_audioService.canGoPrevious) {
       unawaited(_audioService.playPrevious());
     }
@@ -205,6 +283,7 @@ class HymnAudioHandler extends media.BaseAudioHandler with media.SeekHandler {
   Future<void> disposeHandler() async {
     _hymnWorker.dispose();
     _playlistWorker.dispose();
+    await _radioSubscription.cancel();
     await _playerStateSubscription.cancel();
     await _durationSubscription.cancel();
   }
