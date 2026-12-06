@@ -1216,5 +1216,11 @@
   "couldNotLoadRadio": "Could not load radio stations",
   "noGospelStations": "No gospel stations found",
   "couldNotPlayRadio": "Could not play this station",
-  "stopRadio": "Stop radio"
+  "stopRadio": "Stop radio",
+  "searchRadioHint": "Search a station",
+  "noRadioMatches": "No station matches your search",
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites",
+  "checkingRadio": "Checking stations…",
+  "radioNeedsInternet": "Radio is played over the internet. Connect to the internet, then try again."
 }

@@ -12,7 +12,8 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 
 /// The radio section: the gospel stations published in the Radio Browser
-/// directory, and a player that stays on the page.
+/// directory that actually play, the ones the user saved, and a player that
+/// keeps playing once the page is left.
 class RadioScreen extends StatefulWidget {
   const RadioScreen({super.key});
 
@@ -22,6 +23,8 @@ class RadioScreen extends StatefulWidget {
 
 class _RadioScreenState extends State<RadioScreen> {
   late final RadioController _controller;
+  final TextEditingController _searchController = TextEditingController();
+  Worker? _failureWorker;
 
   @override
   void initState() {
@@ -30,21 +33,41 @@ class _RadioScreenState extends State<RadioScreen> {
     // feature on demand instead of assuming the graph is complete.
     if (!Get.isRegistered<RadioController>()) Get.put(RadioController());
     _controller = Get.find<RadioController>();
-  }
-
-  Future<void> _tune(BuildContext context, RadioStation station) async {
-    final l10n = AppLocalizations.of(context);
-    final tunedIn = await _controller.toggle(station);
-    if (!tunedIn && context.mounted) {
+    // A stream that dies mid-song is reported once, then cleared.
+    _failureWorker = ever<String>(_controller.playbackError, (String value) {
+      if (value.isEmpty || !mounted) return;
+      final AppLocalizations l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.couldNotPlayRadio)),
       );
-    }
+      _controller.playbackError.value = '';
+    });
+  }
+
+  @override
+  void dispose() {
+    _failureWorker?.dispose();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _tune(BuildContext context, RadioStation station) async {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final bool tunedIn = await _controller.toggle(station);
+    if (tunedIn || !context.mounted) return;
+    final bool offline = await _controller.refreshOfflineState();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content:
+            Text(offline ? l10n.radioNeedsInternet : l10n.couldNotPlayRadio),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final AppSurfaces s = AppSurfaces.of(context);
 
     return Obx(() {
@@ -75,7 +98,28 @@ class _RadioScreenState extends State<RadioScreen> {
                 onStop: _controller.stop,
                 stopTooltip: l10n.stopRadio,
               ),
-        body: _buildBody(context, l10n, s),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppScale.gutter,
+                AppScale.space16,
+                AppScale.gutter,
+                AppScale.space12,
+              ),
+              child: AppSearchField(
+                controller: _searchController,
+                hintText: l10n.searchRadioHint,
+                onChanged: _controller.setQuery,
+                onClear: () {
+                  _searchController.clear();
+                  _controller.setQuery('');
+                },
+              ),
+            ),
+            Expanded(child: _buildBody(context, l10n, s)),
+          ],
+        ),
       );
     });
   }
@@ -95,10 +139,14 @@ class _RadioScreenState extends State<RadioScreen> {
 
     if (_controller.errorMessage.value.isNotEmpty &&
         _controller.stations.isEmpty) {
+      // Radio is streamed: without a connection the page says so plainly
+      // instead of showing the network failure.
+      final bool offline = _controller.isOffline.value;
       return AppEmptyState(
         icon: Icons.wifi_off_rounded,
-        title: l10n.couldNotLoadRadio,
-        message: _controller.errorMessage.value,
+        title: offline ? l10n.noInternetConnection : l10n.couldNotLoadRadio,
+        message:
+            offline ? l10n.radioNeedsInternet : _controller.errorMessage.value,
         action: FilledButton(
           onPressed: () => _controller.loadStations(refresh: true),
           child: Text(l10n.retry),
@@ -106,11 +154,18 @@ class _RadioScreenState extends State<RadioScreen> {
       );
     }
 
-    final stations = _controller.stations;
-    if (stations.isEmpty) {
+    if (_controller.stations.isEmpty) {
       return AppEmptyState(
         icon: Icons.radio_rounded,
         title: l10n.noGospelStations,
+      );
+    }
+
+    final List<RadioStation> stations = _controller.visibleStations;
+    if (stations.isEmpty) {
+      return AppEmptyState(
+        icon: Icons.search_off_rounded,
+        title: l10n.noRadioMatches,
       );
     }
 
@@ -121,27 +176,46 @@ class _RadioScreenState extends State<RadioScreen> {
         key: const PageStorageKey('radio_stations'),
         padding: const EdgeInsets.fromLTRB(
           AppScale.gutter,
-          AppScale.space24,
+          AppScale.space8,
           AppScale.gutter,
           AppScale.space24,
         ),
-        // The first row is the count of what the list holds.
+        // The first row is what the list holds, and whether it is still being
+        // tried.
         itemCount: stations.length + 1,
         separatorBuilder: (_, __) => const SizedBox(height: AppScale.space4),
         itemBuilder: (context, index) {
           if (index == 0) {
             return Padding(
               padding: const EdgeInsets.only(bottom: AppScale.space8),
-              child: Text(
-                '${stations.length}',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelLarge
-                    ?.copyWith(color: s.muted),
+              child: Row(
+                children: [
+                  Text(
+                    '${stations.length}',
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge
+                        ?.copyWith(color: s.muted),
+                  ),
+                  if (_controller.isVerifying.value) ...[
+                    const SizedBox(width: AppScale.space8),
+                    Expanded(
+                      child: Text(
+                        l10n.checkingRadio,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelLarge
+                            ?.copyWith(color: s.muted),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             );
           }
-          return _buildStationRow(context, stations[index - 1], s);
+          return _buildStationRow(context, stations[index - 1], s, l10n);
         },
       ),
     );
@@ -151,10 +225,12 @@ class _RadioScreenState extends State<RadioScreen> {
     BuildContext context,
     RadioStation station,
     AppSurfaces s,
+    AppLocalizations l10n,
   ) {
     final bool isCurrent = _controller.currentStation.value?.id == station.id;
     final bool isBuffering = isCurrent && _controller.isBuffering.value;
     final bool isPlaying = isCurrent && _controller.isPlaying.value;
+    final bool isFavorite = _controller.isFavorite(station);
 
     return AppRegisterRow(
       key: ValueKey(station.id),
@@ -164,8 +240,23 @@ class _RadioScreenState extends State<RadioScreen> {
           : station.subtitle,
       selected: isCurrent,
       leadingWidget: _StationTile(station: station),
-      trailing: isBuffering
-          ? SizedBox(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip:
+                isFavorite ? l10n.removeFromFavorites : l10n.addToFavorites,
+            onPressed: () => _controller.toggleFavorite(station),
+            icon: Icon(
+              isFavorite
+                  ? Icons.favorite_rounded
+                  : Icons.favorite_border_rounded,
+              size: AppScale.iconLg,
+              color: isFavorite ? s.accent : s.muted,
+            ),
+          ),
+          if (isBuffering)
+            SizedBox(
               width: AppScale.iconLg,
               height: AppScale.iconLg,
               child: CircularProgressIndicator(
@@ -173,11 +264,14 @@ class _RadioScreenState extends State<RadioScreen> {
                 color: s.accent,
               ),
             )
-          : Icon(
+          else
+            Icon(
               isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
               size: AppScale.iconLg,
               color: isCurrent ? s.accent : s.muted,
             ),
+        ],
+      ),
       onTap: () => _tune(context, station),
     );
   }

@@ -1189,5 +1189,11 @@
     "couldNotLoadRadio": "Tsy afaka naka ny radiô",
     "noGospelStations": "Tsy misy radiô filazantsara hita",
     "couldNotPlayRadio": "Tsy afaka nilalao io radiô io",
-    "stopRadio": "Ajanona ny radiô"
+    "stopRadio": "Ajanona ny radiô",
+    "searchRadioHint": "Hikaroka radiô",
+    "noRadioMatches": "Tsy misy radiô mifanaraka amin'ny fikarohana",
+    "addToFavorites": "Ampio amin'ny ankafiziko",
+    "removeFromFavorites": "Esory amin'ny ankafiziko",
+    "checkingRadio": "Manamarina ny radiô…",
+    "radioNeedsInternet": "Mila Internet ny fandrenesana radiô. Mifandraisa amin'ny Internet dia andramo indray."
 }

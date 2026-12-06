@@ -2538,4 +2538,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stopRadio => 'Arrêter la radio';
+
+  @override
+  String get searchRadioHint => 'Rechercher une station';
+
+  @override
+  String get noRadioMatches => 'Aucune station ne correspond à votre recherche';
+
+  @override
+  String get checkingRadio => 'Vérification des stations…';
+
+  @override
+  String get radioNeedsInternet =>
+      'La radio se lit sur Internet. Connectez-vous à Internet, puis réessayez.';
 }
