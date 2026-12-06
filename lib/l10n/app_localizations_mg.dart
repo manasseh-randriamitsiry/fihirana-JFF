@@ -2518,4 +2518,14 @@ class AppLocalizationsMg extends AppLocalizations {
   @override
   String get radioNeedsInternet =>
       'Mila Internet ny fandrenesana radiô. Mifandraisa amin\'ny Internet dia andramo indray.';
+
+  @override
+  String get gospelRadio => 'Filazantsara';
+
+  @override
+  String get mixedRadio => 'Radiô mifangaro';
+
+  @override
+  String get noMixedStations =>
+      'Tsy misy radiô mifangaro amin\'izao fotoana izao.';
 }

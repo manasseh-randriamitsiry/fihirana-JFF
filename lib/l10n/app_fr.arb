@@ -1222,5 +1222,8 @@
   "addToFavorites": "Ajouter aux favoris",
   "removeFromFavorites": "Retirer des favoris",
   "checkingRadio": "Vérification des stations…",
-  "radioNeedsInternet": "La radio se lit sur Internet. Connectez-vous à Internet, puis réessayez."
+  "radioNeedsInternet": "La radio se lit sur Internet. Connectez-vous à Internet, puis réessayez.",
+  "gospelRadio": "Évangélique",
+  "mixedRadio": "Radios mixtes",
+  "noMixedStations": "Aucune radio mixte n'est disponible pour le moment."
 }

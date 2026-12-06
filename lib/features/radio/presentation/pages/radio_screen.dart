@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 import 'package:fihirana/core/navigation/shell_controller.dart';
 import 'package:fihirana/features/radio/domain/entities/radio_station.dart';
@@ -11,9 +12,9 @@ import 'package:fihirana/features/radio/presentation/controllers/radio_controlle
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 
-/// The radio section: the gospel stations published in the Radio Browser
-/// directory that actually play, the ones the user saved, and a player that
-/// keeps playing once the page is left.
+/// The radio section: the gospel stations and the general Malagasy stations of
+/// the Radio Browser directory that actually play, the ones the user saved, and
+/// a player that keeps playing once the page is left.
 class RadioScreen extends StatefulWidget {
   const RadioScreen({super.key});
 
@@ -107,6 +108,19 @@ class _RadioScreenState extends State<RadioScreen> {
                 AppScale.gutter,
                 AppScale.space12,
               ),
+              child: _KindSwitch(
+                selected: _controller.kind.value,
+                onSelected: _controller.setKind,
+                l10n: l10n,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppScale.gutter,
+                0,
+                AppScale.gutter,
+                AppScale.space12,
+              ),
               child: AppSearchField(
                 controller: _searchController,
                 hintText: l10n.searchRadioHint,
@@ -157,7 +171,9 @@ class _RadioScreenState extends State<RadioScreen> {
     if (_controller.stations.isEmpty) {
       return AppEmptyState(
         icon: Icons.radio_rounded,
-        title: l10n.noGospelStations,
+        title: _controller.kind.value == RadioStationKind.gospel
+            ? l10n.noGospelStations
+            : l10n.noMixedStations,
       );
     }
 
@@ -173,7 +189,9 @@ class _RadioScreenState extends State<RadioScreen> {
       color: Theme.of(context).colorScheme.primary,
       onRefresh: () => _controller.loadStations(refresh: true),
       child: ListView.separated(
-        key: const PageStorageKey('radio_stations'),
+        key: PageStorageKey<String>(
+          'radio_stations_${_controller.kind.value.name}',
+        ),
         padding: const EdgeInsets.fromLTRB(
           AppScale.gutter,
           AppScale.space8,
@@ -273,6 +291,43 @@ class _RadioScreenState extends State<RadioScreen> {
         ],
       ),
       onTap: () => _tune(context, station),
+    );
+  }
+}
+
+/// The two listings, as one control: the gospel stations the app is for, and
+/// the general Malagasy ones.
+class _KindSwitch extends StatelessWidget {
+  const _KindSwitch({
+    required this.selected,
+    required this.onSelected,
+    required this.l10n,
+  });
+
+  final RadioStationKind selected;
+  final ValueChanged<RadioStationKind> onSelected;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (final RadioStationKind kind in RadioStationKind.values) ...[
+          if (kind != RadioStationKind.values.first)
+            const SizedBox(width: AppScale.space8),
+          Expanded(
+            child: AppButton(
+              label: kind == RadioStationKind.gospel
+                  ? l10n.gospelRadio
+                  : l10n.mixedRadio,
+              tone:
+                  selected == kind ? AppButtonTone.tinted : AppButtonTone.gray,
+              size: AppButtonSize.small,
+              onPressed: () => onSelected(kind),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

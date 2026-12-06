@@ -1222,5 +1222,8 @@
   "addToFavorites": "Add to favorites",
   "removeFromFavorites": "Remove from favorites",
   "checkingRadio": "Checking stations…",
-  "radioNeedsInternet": "Radio is played over the internet. Connect to the internet, then try again."
+  "radioNeedsInternet": "Radio is played over the internet. Connect to the internet, then try again.",
+  "gospelRadio": "Gospel",
+  "mixedRadio": "Mixed radio",
+  "noMixedStations": "No mixed station is available right now."
 }

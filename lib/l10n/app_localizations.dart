@@ -4695,6 +4695,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Radio is played over the internet. Connect to the internet, then try again.'**
   String get radioNeedsInternet;
+
+  /// No description provided for @gospelRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Gospel'**
+  String get gospelRadio;
+
+  /// No description provided for @mixedRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed radio'**
+  String get mixedRadio;
+
+  /// No description provided for @noMixedStations.
+  ///
+  /// In en, this message translates to:
+  /// **'No mixed station is available right now.'**
+  String get noMixedStations;
 }
 
 class _AppLocalizationsDelegate
