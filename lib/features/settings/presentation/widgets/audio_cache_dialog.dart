@@ -4,16 +4,15 @@ import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/features/audio/data/services/audio_service.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class AudioCacheDialog extends StatelessWidget {
   const AudioCacheDialog({super.key});
 
   // Method to show the audio cache dialog as a bottom sheet
   static void showAudioCacheDialog(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       builder: (BuildContext context) {
         return const AudioCacheDialog();
       },

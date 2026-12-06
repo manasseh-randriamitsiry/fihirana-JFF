@@ -12,6 +12,7 @@ import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 
 /// A line of the register: the number, the name, the first line, and whatever
@@ -329,14 +330,15 @@ class _RowAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget button = IconButton(
+    // The row action is the same control as every other icon target: it gathers
+    // under the finger and its glyph travels when the state flips.
+    return AppIconButton(
+      icon: icon,
+      iconSize: AppScale.iconMd,
+      size: AppScale.hitTarget,
+      foregroundColor: color,
+      tooltip: tooltip,
       onPressed: onPressed,
-      icon: Icon(icon, size: AppScale.iconMd, color: color),
-      style: IconButton.styleFrom(
-        minimumSize: const Size(AppScale.hitTarget, AppScale.hitTarget),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
     );
-    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
   }
 }

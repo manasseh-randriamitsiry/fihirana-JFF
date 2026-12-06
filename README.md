@@ -44,7 +44,16 @@ run entirely offline.
 ```bash
 flutter analyze --no-fatal-infos
 flutter test
+dart run tool/design_guard.dart        # no new off-system values
 ```
+
+`tool/design_guard.dart` reads the source and reports colours, font sizes,
+radii, font families and controller colour reads that bypass
+`lib/core/design_system/`. It is a ratchet: the counts in
+`tool/design_baseline.json` are today's, a pull request may not add to them, and
+`dart run tool/design_guard.dart --update` records the lower count after a
+migration. `test/theme_contrast_test.dart` holds every switchable palette to a
+4.5:1 text floor.
 
 `test/design_goldens_test.dart` renders the screens the design system is judged
 on; regenerate them with

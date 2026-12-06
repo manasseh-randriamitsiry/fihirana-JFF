@@ -11,6 +11,7 @@ import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class PlaylistListScreen extends StatelessWidget {
   const PlaylistListScreen({super.key});
@@ -21,15 +22,15 @@ class PlaylistListScreen extends StatelessWidget {
     final playlistController = PlaylistDI.playlistController;
     return AppPageScaffold(
       title: context.translate((l) => l.myPlaylists),
-      leading: IconButton(
+      leading: AppIconButton(
         tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-        icon: const Icon(Icons.menu_rounded),
+        icon: Icons.menu_rounded,
         onPressed: Get.find<ShellController>().toggleDrawer,
       ),
       actions: [
-        IconButton(
+        AppIconButton(
           tooltip: l10n.newPlaylist,
-          icon: const Icon(Icons.add_rounded),
+          icon: Icons.add_rounded,
           onPressed: () => _showCreatePlaylistDialog(context),
         ),
       ],
@@ -52,7 +53,8 @@ class PlaylistListScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(AppScale.gutter, AppScale.space16,
               AppScale.gutter, AppScale.space24),
           itemCount: playlistController.playlists.length,
-          separatorBuilder: (_, __) => const SizedBox(height: AppScale.buttonGap),
+          separatorBuilder: (_, __) =>
+              const SizedBox(height: AppScale.buttonGap),
           itemBuilder: (context, index) {
             final playlist = playlistController.playlists[index];
             return PlaylistItemCard(
@@ -90,17 +92,20 @@ class PlaylistListScreen extends StatelessWidget {
         content: Text(
             context.translate((l) => l.confirmDeletePlaylist(playlist.title))),
         actions: [
-          TextButton(
+          AppButton(
+            label: context.translate((l) => l.cancel),
+            tone: AppButtonTone.plain,
+            size: AppButtonSize.small,
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.translate((l) => l.cancel)),
           ),
-          TextButton(
+          AppButton(
+            label: context.translate((l) => l.delete),
+            tone: AppButtonTone.destructive,
+            size: AppButtonSize.small,
             onPressed: () {
               playlistController.deletePlaylist(playlist.id);
               Navigator.pop(dialogContext);
             },
-            child: Text(context.translate((l) => l.delete),
-                style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ),
         ],
       ),

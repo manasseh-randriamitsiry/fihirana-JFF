@@ -20,6 +20,7 @@ import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/shared/widgets/common/app_ui.dart';
 import 'package:fihirana/core/navigation/shell_controller.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class BibleReaderScreen extends StatefulWidget {
   const BibleReaderScreen({super.key});
@@ -102,13 +103,12 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
         backgroundColor: colors.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: Obx(() => IconButton(
-              icon: Icon(
-                bibleController.selectedBook.isEmpty
-                    ? Icons.menu_rounded
-                    : Icons.arrow_back_ios_new_rounded,
-                color: colors.onSurface,
-              ),
+        leading: Obx(() => AppIconButton(
+              icon: bibleController.selectedBook.isEmpty
+                  ? Icons.menu_rounded
+                  : Icons.arrow_back_ios_new_rounded,
+              foregroundColor: colors.onSurface,
+              haptic: false,
               onPressed: () {
                 HapticFeedback.lightImpact();
                 if (bibleController.selectedChapter > 0) {
@@ -153,22 +153,28 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
         }),
         actions: [
           if (AuthController.instance.isAuthenticated)
-            IconButton(
-              icon: Icon(Icons.bookmark_rounded, color: colors.onSurface),
+            AppIconButton(
+              icon: Icons.bookmark_rounded,
+              foregroundColor: colors.onSurface,
+              haptic: false,
               onPressed: () {
                 HapticFeedback.lightImpact();
                 _showHighlightsPage(context);
               },
             ),
-          IconButton(
-            icon: Icon(Icons.search_rounded, color: colors.onSurface),
+          AppIconButton(
+            icon: Icons.search_rounded,
+            foregroundColor: colors.onSurface,
+            haptic: false,
             onPressed: () {
               HapticFeedback.lightImpact();
               _showSearchDialog(context);
             },
           ),
-          IconButton(
-            icon: Icon(Icons.text_format_rounded, color: colors.onSurface),
+          AppIconButton(
+            icon: Icons.text_format_rounded,
+            foregroundColor: colors.onSurface,
+            haptic: false,
             onPressed: () {
               HapticFeedback.lightImpact();
               _showSettingsBottomSheet(context);
@@ -265,7 +271,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
     final verseNumbers =
         bibleController.getVerseNumbersForChapter(bookName, chapter);
 
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -365,7 +371,7 @@ class _BibleReaderScreenState extends State<BibleReaderScreen> {
   }
 
   void _showSettingsBottomSheet(BuildContext context) {
-    showModalBottomSheet(
+    showAppSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,

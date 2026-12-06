@@ -3,6 +3,7 @@ import 'package:fihirana/features/recording/presentation/controllers/recording_c
 import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class RecordingCloseConfirmation extends StatelessWidget {
   final RecordingController controller;
@@ -88,25 +89,23 @@ class RecordingCloseConfirmation extends StatelessWidget {
         ],
       ),
       actions: [
-        TextButton(
+        AppButton(
+          label: 'Annuler',
+          tone: AppButtonTone.plain,
+          size: AppButtonSize.small,
           onPressed: () => Navigator.pop(context),
-          child: Text(
-            'Annuler',
-            style: TextStyle(color: colorController.textColor.value),
-          ),
         ),
-        TextButton(
+        AppButton(
+          label: l10n.discard,
+          tone: AppButtonTone.destructive,
+          size: AppButtonSize.small,
           onPressed: onDiscard,
-          style: TextButton.styleFrom(foregroundColor: Colors.orange),
-          child: Text(l10n.discard),
         ),
-        ElevatedButton(
+        AppButton(
+          label: l10n.saveRecording,
+          tone: AppButtonTone.filled,
+          size: AppButtonSize.small,
           onPressed: onSave,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: colorController.primaryColor.value,
-            foregroundColor: Colors.white,
-          ),
-          child: Text(l10n.saveRecording),
         ),
       ],
     );

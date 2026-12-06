@@ -9,6 +9,7 @@ import 'tile/recording_tile_info.dart';
 import 'tile/recording_tile_menu.dart';
 import 'tile/recording_tile_deleted.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class RecordingTileWidget extends StatelessWidget {
   final UserRecording recording;
@@ -132,8 +133,9 @@ class RecordingTileWidget extends StatelessWidget {
                   ),
                 // Temporary: always show menu for debugging
                 if (isMultiSelect)
-                  IconButton(
-                    icon: Icon(Icons.more_vert, color: colors.onSurface),
+                  AppIconButton(
+                    icon: Icons.more_vert,
+                    foregroundColor: colors.onSurface,
                     onPressed: () {
                       if (kDebugMode) {
                         print(

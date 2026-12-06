@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 
 /// The reader's font-size control. The number it drags to is set in the figure
@@ -151,19 +152,11 @@ class FavoriteButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppSurfaces s = AppSurfaces.of(context);
-    return IconButton(
+    return AppIconButton(
       tooltip: context.translate((l) => l.favorites),
-      onPressed: () {
-        HapticFeedback.lightImpact();
-        onPressed();
-      },
-      icon: Icon(
-        isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-        size: AppScale.iconLg,
-        color: isFavorite ? s.accent : s.ink,
-      ),
-      style: IconButton.styleFrom(
-          minimumSize: const Size(AppScale.hitTarget, AppScale.hitTarget)),
+      onPressed: onPressed,
+      icon: isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+      foregroundColor: isFavorite ? s.accent : s.ink,
     );
   }
 }
@@ -189,19 +182,11 @@ class AudioButtonWidget extends StatelessWidget {
     if (!hasAudio) return const SizedBox.shrink();
 
     final AppSurfaces s = AppSurfaces.of(context);
-    return IconButton(
+    return AppIconButton(
       tooltip: context.translate((l) => l.playAudio),
-      onPressed: () {
-        HapticFeedback.lightImpact();
-        onPressed();
-      },
-      icon: Icon(
-        isPlaying ? Icons.graphic_eq_rounded : Icons.music_note_rounded,
-        size: AppScale.iconLg,
-        color: isPlaying ? s.accent : s.ink,
-      ),
-      style: IconButton.styleFrom(
-          minimumSize: const Size(AppScale.hitTarget, AppScale.hitTarget)),
+      onPressed: onPressed,
+      icon: isPlaying ? Icons.graphic_eq_rounded : Icons.music_note_rounded,
+      foregroundColor: isPlaying ? s.accent : s.ink,
     );
   }
 }

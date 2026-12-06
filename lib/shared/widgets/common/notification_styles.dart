@@ -71,6 +71,9 @@ class NotificationLayouts {
     String? payload,
     Map<String, String>? additionalPayload,
     NotificationCategory? category,
+    String? summary,
+    bool locked = false,
+    bool autoDismissible = true,
   }) {
     final Map<String, String> fullPayload = {};
     if (payload != null) fullPayload['data'] = payload;
@@ -84,6 +87,9 @@ class NotificationLayouts {
       notificationLayout: NotificationLayout.BigText,
       color: _systemNotificationColor,
       category: category,
+      summary: summary,
+      locked: locked,
+      autoDismissible: autoDismissible,
       payload: fullPayload.isNotEmpty ? fullPayload : null,
     );
   }

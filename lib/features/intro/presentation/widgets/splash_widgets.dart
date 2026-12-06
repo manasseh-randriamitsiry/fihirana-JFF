@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/app_surfaces.dart';
 
 class SplashCardWidget extends StatelessWidget {
   final Widget child;
@@ -114,28 +115,23 @@ class AgreementItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorController = Get.find<ColorController>();
+    final AppSurfaces s = AppSurfaces.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: 8,
-          height: 8,
-          margin: const EdgeInsets.only(top: AppScale.space8),
-          decoration: BoxDecoration(
-            color: colorController.primaryColor.value,
-            shape: BoxShape.circle,
-          ),
+        // A term is something the reader is agreeing to, so the mark says
+        // "this is one of them" instead of a coloured dot that carries nothing.
+        Padding(
+          padding: const EdgeInsets.only(top: AppScale.space4),
+          child: Icon(Icons.check_rounded,
+              size: AppScale.iconSm, color: s.accent),
         ),
         const SizedBox(width: AppScale.space12),
         Expanded(
           child: Text(
             text,
-            style: TextStyle(
-              fontSize: 15,
-              color: colorController.primaryColor.value.withValues(alpha: 0.8),
-              height: 1.4,
-            ),
+            style:
+                Theme.of(context).textTheme.bodyLarge?.copyWith(color: s.ink2),
           ),
         ),
       ],

@@ -8,7 +8,7 @@ plugins {
 
 dependencies {
     implementation(platform("com.google.firebase:firebase-bom:32.7.2"))
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.20")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.20")
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-firestore-ktx")
     implementation("androidx.biometric:biometric:1.1.0")
@@ -21,14 +21,14 @@ dependencies {
 android {
     namespace = "com.manasseh.fihirana_jff"
     compileSdk = 36
-    ndkVersion = "28.1.13356709"
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "com.manasseh.fihirana_jff"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = 12
-        versionName = "1.0.57"
+        versionName = "1.0.58"
         multiDexEnabled = true
     }
 
@@ -69,12 +69,14 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
+}
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

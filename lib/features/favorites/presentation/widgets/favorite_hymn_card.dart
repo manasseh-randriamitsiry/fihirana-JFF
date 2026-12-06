@@ -6,6 +6,7 @@ import 'package:fihirana/features/hymn/domain/entities/hymn.dart';
 import 'package:fihirana/features/audio/data/services/audio_service.dart';
 import 'package:fihirana/core/constants/app_dimensions.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/shared/widgets/common/app_card.dart';
 
 class FavoriteHymnCard extends StatelessWidget {
@@ -115,54 +116,25 @@ class FavoriteHymnCard extends StatelessWidget {
                   Obx(() {
                     final isCurrentlyPlaying =
                         audioService.isHymnPlaying(hymn.id);
-                    return IconButton(
-                      onPressed: () {
-                        HapticFeedback.lightImpact();
-                        onAudioPressed();
-                      },
-                      icon: AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        padding: const EdgeInsets.all(AppScale.space8),
-                        decoration: BoxDecoration(
-                          color: isCurrentlyPlaying
-                              ? primaryColor.withValues(alpha: 0.1)
-                              : Colors.transparent,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          isCurrentlyPlaying
-                              ? Icons.graphic_eq
-                              : Icons.music_note_outlined,
-                          size: 20,
-                          color: isCurrentlyPlaying
-                              ? primaryColor
-                              : textColor.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      style: IconButton.styleFrom(
-                        padding: const EdgeInsets.all(AppScale.space8),
-                        minimumSize:
-                            const Size(AppScale.hitTarget, AppScale.hitTarget),
-                      ),
+                    return AppIconButton(
+                      onPressed: onAudioPressed,
+                      icon: isCurrentlyPlaying
+                          ? Icons.graphic_eq
+                          : Icons.music_note_outlined,
+                      foregroundColor: isCurrentlyPlaying
+                          ? primaryColor
+                          : textColor.withValues(alpha: 0.6),
                     );
                   }),
 
                 // Favorite button
-                IconButton(
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    onFavoritePressed();
-                  },
-                  icon: Icon(
-                    isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    color: isFavorite ? colors.error : colors.onSurfaceVariant,
-                    size: 22,
-                  ),
-                  style: IconButton.styleFrom(
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
+                AppIconButton(
+                  onPressed: onFavoritePressed,
+                  icon: isFavorite
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  foregroundColor:
+                      isFavorite ? colors.error : colors.onSurfaceVariant,
                 ),
               ],
             ),

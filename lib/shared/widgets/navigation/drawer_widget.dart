@@ -16,6 +16,7 @@ import 'package:fihirana/features/auth/presentation/controllers/auth_controller.
 import 'package:fihirana/l10n/app_localizations.dart';
 import 'package:fihirana/core/design_system/app_scale.dart';
 import 'package:fihirana/core/design_system/app_surfaces.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 import 'package:fihirana/core/design_system/components/app_register_row.dart';
 
 class DrawerWidget extends StatefulWidget {
@@ -336,13 +337,11 @@ class DrawerWidgetState extends State<DrawerWidget>
           ),
           if (!_isAuthenticated) ...[
             const SizedBox(height: AppScale.space16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _signInWithGoogle,
-                icon: const Icon(Icons.login_rounded, size: AppScale.iconMd),
-                label: Text(l10n.signIn),
-              ),
+            AppButton(
+              label: l10n.signIn,
+              icon: Icons.login_rounded,
+              expanded: true,
+              onPressed: _signInWithGoogle,
             ),
           ],
         ],

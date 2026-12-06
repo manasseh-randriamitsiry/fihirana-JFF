@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
-import 'package:fihirana/core/design_system/app_scale.dart';
+import 'package:fihirana/core/design_system/components/app_controls.dart';
 
 class UpdateButtonWidget extends StatelessWidget {
   final bool isDownloading;
@@ -26,24 +26,12 @@ class UpdateButtonWidget extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return IconButton(
+    return AppIconButton(
       key: const ValueKey('update_button'),
-      icon: isDownloading
-          ? SizedBox(
-              width: AppScale.gutter,
-              height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(iconColor),
-              ),
-            )
-          : Icon(Icons.system_update, color: iconColor),
-      onPressed: onPressed != null
-          ? () {
-              HapticFeedback.lightImpact();
-              onPressed!();
-            }
-          : null,
+      icon: Icons.system_update,
+      isLoading: isDownloading,
+      foregroundColor: iconColor,
+      onPressed: onPressed,
       tooltip: context.translate((l) => l.updateAvailable),
     );
   }
@@ -78,15 +66,11 @@ class NowPlayingButtonWidget extends StatelessWidget {
       );
     }
 
-    return IconButton(
+    return AppIconButton(
       key: const ValueKey('now_playing_button'),
-      icon: isPlaying
-          ? Icon(Icons.play_circle_filled, color: iconColor)
-          : Icon(Icons.play_circle_outline, color: iconColor),
-      onPressed: () {
-        HapticFeedback.lightImpact();
-        onPressed();
-      },
+      icon: isPlaying ? Icons.play_circle_filled : Icons.play_circle_outline,
+      foregroundColor: iconColor,
+      onPressed: onPressed,
       tooltip: context.translate((l) => l.nowPlaying),
     );
   }
