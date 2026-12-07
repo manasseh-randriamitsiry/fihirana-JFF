@@ -1,0 +1,255 @@
+# AI testers: Claude Code agents on Android emulators play a persona, use the
+# app like a new user and write a bug report with screenshots.
+# Upstream tooling: https://github.com/pierridotite/mobile-agent-testers
+#
+# INFORMATIONAL ONLY: this workflow reports what the testers found but never
+# fails the build. The tester job is continue-on-error, so a bug, a broken
+# flow or a model error shows up in the job summary and as an artifact, while
+# the run stays green and pull requests are not blocked.
+#
+# One-time setup (Repository settings -> Secrets and variables -> Actions):
+#   - ANTHROPIC_API_KEY          (Anthropic API key), or
+#   - CLAUDE_CODE_OAUTH_TOKEN    (token from `claude setup-token`, Claude Pro/Max)
+#   - GOOGLE_JSON_BASE64         already used by dart.yml; the debug APK needs it
+#
+# Run it:
+#   gh workflow run agent-testers.yml -f personas=anna
+#   or add the `run-agent-testers` label to a pull request.
+# Reports: the `results-<persona>` artifact of each run (plain .md, .json and
+# screenshots, no key needed).
+
+name: AI agent testers
+
+on:
+  workflow_dispatch:
+    inputs:
+      personas:
+        description: "Android personas (comma-separated, see the tooling's personas.json, or 'all')"
+        default: "anna"
+      model:
+        description: "sonnet (default), opus, haiku (cheapest)"
+        default: "sonnet"
+      record_video:
+        description: "Record each phone's screen into the artifact"
+        type: boolean
+        default: false
+  pull_request:
+    types: [labeled]
+    branches: ["master"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: agent-testers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: Plan testers
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-agent-testers'
+    runs-on: ubuntu-latest
+    outputs:
+      android: ${{ steps.matrix.outputs.android }}
+      has_llm: ${{ steps.key.outputs.has_llm }}
+    steps:
+      - name: Checkout the testers tooling
+        uses: actions/checkout@v4
+        with:
+          repository: pierridotite/mobile-agent-testers
+          ref: main
+          path: .agent-testers
+
+      - name: Model key present?
+        id: key
+        env:
+          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$API_KEY" ] || [ -n "$OAUTH_TOKEN" ]; then
+            echo "has_llm=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_llm=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: the testers are skipped."
+          fi
+
+      - name: Build the persona matrix
+        id: matrix
+        working-directory: .agent-testers
+        env:
+          PERSONAS: ${{ inputs.personas || 'anna' }}
+          PLATFORM: android
+        run: python3 scripts/matrix.py >> "$GITHUB_OUTPUT"
+
+  build-android:
+    name: Build debug APK for the emulators
+    needs: plan
+    if: needs.plan.outputs.has_llm == 'true' && needs.plan.outputs.android != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout the testers tooling
+        uses: actions/checkout@v4
+        with:
+          repository: pierridotite/mobile-agent-testers
+          ref: main
+          path: .agent-testers
+
+      - name: Checkout this app into the tooling
+        uses: actions/checkout@v4
+        with:
+          path: .agent-testers/src
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.35.7"
+          cache: true
+
+      - name: Setup Google Services JSON (Firebase)
+        env:
+          GOOGLE_JSON_BASE64: ${{ secrets.GOOGLE_JSON_BASE64 }}
+        run: |
+          if [ -z "$GOOGLE_JSON_BASE64" ]; then
+            echo "::error::GOOGLE_JSON_BASE64 is missing: the google-services Gradle plugin fails without it."
+            exit 1
+          fi
+          mkdir -p .agent-testers/src/android/app .agent-testers/src/android/app/src/release
+          echo "$GOOGLE_JSON_BASE64" | base64 --decode > .agent-testers/src/android/app/google-services.json
+          cp .agent-testers/src/android/app/google-services.json .agent-testers/src/android/app/src/release/google-services.json
+
+      # Same build the tooling uses for Flutter: debug, x86_64, no signing key.
+      # The APK lands at .agent-testers/app.apk, where the agents expect it.
+      - name: Build debug APK
+        working-directory: .agent-testers
+        env:
+          GITHUB_WORKSPACE: ${{ github.workspace }}/.agent-testers
+        run: bash scripts/build/android.sh src flutter
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-android
+          path: .agent-testers/app.apk
+          retention-days: 3
+
+  android:
+    name: "Tester ${{ matrix.persona }}"
+    needs: [plan, build-android]
+    if: needs.plan.outputs.has_llm == 'true' && needs.plan.outputs.android != '[]' && needs.build-android.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # Never fail the build: findings are reported, not enforced.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.android) }}
+    steps:
+      - name: Checkout the testers tooling
+        uses: actions/checkout@v4
+        with:
+          repository: pierridotite/mobile-agent-testers
+          ref: main
+          path: .agent-testers
+
+      - name: Download the APK
+        uses: actions/download-artifact@v4
+        with:
+          name: app-android
+          path: .agent-testers
+
+      - name: Install the tester tools
+        run: |
+          pip install -q pillow
+          npm install -g --silent @anthropic-ai/claude-code
+
+      - name: Device profile (fallback to pixel_6)
+        id: profile
+        env:
+          WANTED: ${{ matrix.profile }}
+        run: |
+          if "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" list device -c 2>/dev/null | grep -qx "$WANTED"; then
+            echo "profile=$WANTED" >> "$GITHUB_OUTPUT"
+          else
+            echo "profile=pixel_6" >> "$GITHUB_OUTPUT"
+            echo "Profile $WANTED missing, pixel_6 used" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Emulator + agent
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PERSONA: ${{ matrix.persona }}
+          DEVICE: ${{ matrix.device }}
+          FONT_SCALE: ${{ matrix.font_scale }}
+          THEME: ${{ matrix.theme }}
+          LOCALE: ${{ matrix.locale }}
+          GEO: ${{ matrix.geo }}
+          BRIEF: AGENT_BRIEF.md
+          MODEL: ${{ inputs.model || 'sonnet' }}
+          BLOCK_HOSTS: ""
+          RECORD_VIDEO: ${{ inputs.record_video || 'false' }}
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ steps.profile.outputs.profile }}
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: cd .agent-testers && bash scripts/android/run_agent.sh
+
+      # Reporting, always: a status line, the agent's own report when it wrote
+      # one, and the whole results folder as an artifact.
+      - name: Report result
+        if: always()
+        env:
+          PERSONA: ${{ matrix.persona }}
+        run: |
+          cd .agent-testers
+          python3 scripts/agent_status.py results/agent-output.json results/agent-errors.txt "$PERSONA" || true
+          {
+            echo "### AI tester: $PERSONA — ${{ matrix.device }}"
+            echo
+            if [ -f "results/$PERSONA/findings.json" ]; then
+              echo "Findings:"
+              echo '```json'
+              cat "results/$PERSONA/findings.json"
+              echo '```'
+            else
+              echo "No findings file: the tester did not finish its report (it may have stopped early, hit its action budget, or failed to start)."
+            fi
+            if [ -f "results/$PERSONA/report.md" ]; then
+              echo
+              echo "<details><summary>Report</summary>"
+              echo
+              cat "results/$PERSONA/report.md"
+              echo
+              echo "</details>"
+            fi
+            echo
+            echo "_Informational run: this workflow never fails the build._"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.persona }}
+          path: .agent-testers/results/
+          retention-days: 14
