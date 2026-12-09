@@ -8,6 +8,7 @@ import 'package:just_audio/just_audio.dart';
 
 import 'package:fihirana/features/audio/data/services/audio_service.dart';
 import 'package:fihirana/features/radio/data/services/hai_radio.dart';
+import 'package:fihirana/features/radio/data/services/madagascar_radiobox_stations.dart';
 import 'package:fihirana/features/radio/data/services/radio_browser_service.dart';
 import 'package:fihirana/features/radio/data/services/radio_media_bridge.dart';
 import 'package:fihirana/features/radio/data/services/radio_station_store.dart';
@@ -177,9 +178,12 @@ class RadioController extends GetxController implements RadioPlayback {
     final List<RadioStation>? gospel = loaded[0];
     final List<RadioStation>? mixedLoaded = loaded[1];
     // Hai Radio is carried by the app, not the directory: it joins the
-    // mixed listing even when the directory itself did not answer.
-    final List<RadioStation> mixed =
-        HaiRadio.mergeInto(mixedLoaded ?? const <RadioStation>[]);
+    // mixed listing even when the directory itself did not answer. The
+    // Online Radio Box stations the directory lacks join it the same way,
+    // de-duplicated by stream address so a station never shows twice.
+    final List<RadioStation> mixed = MadagascarRadioboxStations.mergeInto(
+      HaiRadio.mergeInto(mixedLoaded ?? const <RadioStation>[]),
+    );
     if (gospel != null) gospelStations.assignAll(gospel);
     mixedStations.assignAll(mixed);
     isOffline.value = gospel == null && mixedLoaded == null
