@@ -4666,6 +4666,12 @@ abstract class AppLocalizations {
   /// **'Could not play this station'**
   String get couldNotPlayRadio;
 
+  /// No description provided for @stationNotBroadcasting.
+  ///
+  /// In en, this message translates to:
+  /// **'This station is not broadcasting right now. Try again later.'**
+  String get stationNotBroadcasting;
+
   /// No description provided for @stopRadio.
   ///
   /// In en, this message translates to:

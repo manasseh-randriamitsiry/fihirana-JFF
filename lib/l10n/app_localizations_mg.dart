@@ -2504,6 +2504,10 @@ class AppLocalizationsMg extends AppLocalizations {
   String get couldNotPlayRadio => 'Tsy afaka nilalao io radiô io';
 
   @override
+  String get stationNotBroadcasting =>
+      'Tsy mamindra io radiô io amin’izao fotoana izao. Andramo indray aoriana.';
+
+  @override
   String get stopRadio => 'Ajanona ny radiô';
 
   @override
