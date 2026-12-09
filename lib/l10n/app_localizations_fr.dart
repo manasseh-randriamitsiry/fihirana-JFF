@@ -2537,6 +2537,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get couldNotPlayRadio => 'Impossible de lire cette station';
 
   @override
+  String get stationNotBroadcasting =>
+      'Cette station n’émet pas en ce moment. Réessayez plus tard.';
+
+  @override
   String get stopRadio => 'Arrêter la radio';
 
   @override

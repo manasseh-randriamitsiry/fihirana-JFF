@@ -1216,6 +1216,7 @@
   "couldNotLoadRadio": "Could not load radio stations",
   "noGospelStations": "No gospel stations found",
   "couldNotPlayRadio": "Could not play this station",
+  "stationNotBroadcasting": "This station is not broadcasting right now. Try again later.",
   "stopRadio": "Stop radio",
   "searchRadioHint": "Search a station",
   "noRadioMatches": "No station matches your search",
