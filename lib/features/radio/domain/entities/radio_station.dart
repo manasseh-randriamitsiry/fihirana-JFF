@@ -29,6 +29,7 @@ class RadioStation {
     this.clickCount = 0,
     this.isOnline = true,
     this.kind = RadioStationKind.gospel,
+    this.isPinned = false,
   });
 
   /// The directory's own identifier (`stationuuid`).
@@ -50,6 +51,13 @@ class RadioStation {
 
   /// Which listing the station belongs to.
   final RadioStationKind kind;
+
+  /// A station the app carries itself, ahead of the directory's listings.
+  ///
+  /// A pinned station leads its listing and is never taken out by the
+  /// automatic stream tests: when it is off air, its row stays and reports
+  /// that it cannot play.
+  final bool isPinned;
 
   /// What a row says under the name: where the station is, and how it is sent.
   String get subtitle {
@@ -82,6 +90,7 @@ class RadioStation {
       kind: json['kind'] == RadioStationKind.mixed.name
           ? RadioStationKind.mixed
           : RadioStationKind.gospel,
+      isPinned: json['pinned'] == true,
     );
   }
 
@@ -98,6 +107,7 @@ class RadioStation {
         clickCount: clickCount,
         isOnline: isOnline,
         kind: kind,
+        isPinned: isPinned,
       );
 
   /// The station as the directory described it, so a saved favorite can be
@@ -114,6 +124,7 @@ class RadioStation {
         'clickcount': clickCount,
         'lastcheckok': isOnline ? 1 : 0,
         'kind': kind.name,
+        'pinned': isPinned,
       };
 
   static String? _optional(Object? value) {

@@ -1189,6 +1189,7 @@
     "couldNotLoadRadio": "Tsy afaka naka ny radiô",
     "noGospelStations": "Tsy misy radiô filazantsara hita",
     "couldNotPlayRadio": "Tsy afaka nilalao io radiô io",
+    "stationNotBroadcasting": "Tsy mamindra io radiô io amin\u2019izao fotoana izao. Andramo indray aoriana.",
     "stopRadio": "Ajanona ny radiô",
     "searchRadioHint": "Hikaroka radiô",
     "noRadioMatches": "Tsy misy radiô mifanaraka amin'ny fikarohana",

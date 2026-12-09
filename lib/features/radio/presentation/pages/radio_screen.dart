@@ -39,9 +39,16 @@ class _RadioScreenState extends State<RadioScreen> {
       if (value.isEmpty || !mounted) return;
       final AppLocalizations l10n = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.couldNotPlayRadio)),
+        SnackBar(
+          content: Text(
+            _controller.playbackErrorPinned.value
+                ? l10n.stationNotBroadcasting
+                : l10n.couldNotPlayRadio,
+          ),
+        ),
       );
       _controller.playbackError.value = '';
+      _controller.playbackErrorPinned.value = false;
     });
   }
 
@@ -60,8 +67,13 @@ class _RadioScreenState extends State<RadioScreen> {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content:
-            Text(offline ? l10n.radioNeedsInternet : l10n.couldNotPlayRadio),
+        content: Text(
+          offline
+              ? l10n.radioNeedsInternet
+              : station.isPinned
+                  ? l10n.stationNotBroadcasting
+                  : l10n.couldNotPlayRadio,
+        ),
       ),
     );
   }

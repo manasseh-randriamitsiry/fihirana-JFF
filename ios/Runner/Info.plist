@@ -49,5 +49,21 @@
 	<string>Fihirana needs access to your microphone to record your singing. Recordings are stored locally on your device. You can optionally back them up to your Google account.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Fihirana needs access to your contacts to help you quickly add contact information for location sharing.</string>
+	<!-- Hai Radio (and other radio stations) stream over plain HTTP.
+	     AVFoundation refuses those without this exception, so only the
+	     station's server is excepted, never HTTP in general. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>51.75.120.46</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<false/>
+			</dict>
+		</dict>
+	</dict>
 </dict>
 </plist>

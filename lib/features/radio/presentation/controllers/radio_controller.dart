@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'package:fihirana/features/audio/data/services/audio_service.dart';
+import 'package:fihirana/features/radio/data/services/hai_radio.dart';
 import 'package:fihirana/features/radio/data/services/radio_browser_service.dart';
 import 'package:fihirana/features/radio/data/services/radio_media_bridge.dart';
 import 'package:fihirana/features/radio/data/services/radio_station_store.dart';
@@ -59,6 +60,10 @@ class RadioController extends GetxController implements RadioPlayback {
 
   /// Set when a stream dies after it was tuned in; the screen shows it once.
   final RxString playbackError = ''.obs;
+
+  /// True when the stream that died was a pinned station: the screen then
+  /// says the station is not broadcasting, not that it could not play.
+  final RxBool playbackErrorPinned = false.obs;
 
   final Rxn<RadioStation> currentStation = Rxn<RadioStation>();
   final RxBool isPlaying = false.obs;
@@ -132,6 +137,7 @@ class RadioController extends GetxController implements RadioPlayback {
       final bool aFavorite = isFavorite(a);
       final bool bFavorite = isFavorite(b);
       if (aFavorite != bFavorite) return aFavorite ? -1 : 1;
+      if (a.isPinned != b.isPinned) return a.isPinned ? -1 : 1;
       return b.clickCount.compareTo(a.clickCount);
     });
     return matching;
@@ -169,14 +175,19 @@ class RadioController extends GetxController implements RadioPlayback {
 
     if (generation != _generation) return;
     final List<RadioStation>? gospel = loaded[0];
-    final List<RadioStation>? mixed = loaded[1];
+    final List<RadioStation>? mixedLoaded = loaded[1];
+    // Hai Radio is carried by the app, not the directory: it joins the
+    // mixed listing even when the directory itself did not answer.
+    final List<RadioStation> mixed =
+        HaiRadio.mergeInto(mixedLoaded ?? const <RadioStation>[]);
     if (gospel != null) gospelStations.assignAll(gospel);
-    if (mixed != null) mixedStations.assignAll(mixed);
-    isOffline.value =
-        gospel == null && mixed == null ? !(await _hasConnection()) : false;
+    mixedStations.assignAll(mixed);
+    isOffline.value = gospel == null && mixedLoaded == null
+        ? !(await _hasConnection())
+        : false;
     isLoading.value = false;
 
-    if (gospel != null || mixed != null) {
+    if (gospel != null || mixedLoaded != null || mixed.isNotEmpty) {
       unawaited(_verifyStreams(generation));
     }
   }
@@ -202,6 +213,10 @@ class RadioController extends GetxController implements RadioPlayback {
 
       final List<RadioStation> offered = <RadioStation>[];
       for (final RadioStation station in byId.values) {
+        if (station.isPinned) {
+          offered.add(station);
+          continue;
+        }
         if (await _store.isKnownBroken(station)) continue;
         offered.add(station);
       }
@@ -240,6 +255,7 @@ class RadioController extends GetxController implements RadioPlayback {
       mixedStations,
     ]) {
       for (final RadioStation station in list) {
+        if (station.isPinned) continue;
         if (!await _store.isKnownPlayable(station)) pending.add(station);
       }
     }
@@ -258,8 +274,7 @@ class RadioController extends GetxController implements RadioPlayback {
           await _store.markPlayable(station);
           continue;
         }
-        await _store.markUnavailable(station);
-        _removeStation(station);
+        await _dropStation(station);
       }
     }
 
@@ -331,12 +346,26 @@ class RadioController extends GetxController implements RadioPlayback {
     mixedStations.removeWhere((RadioStation other) => other.id == station.id);
   }
 
+  /// A pinned station that cannot be played stays in its listing: it is
+  /// the station's broadcast that stopped, not the listing that was wrong.
+  /// Every other station is taken out and remembered as unavailable.
   Future<void> _dropStation(RadioStation station) async {
+    if (station.isPinned) return;
     _removeStation(station);
     await _store.markUnavailable(station);
   }
 
-  /// A stream that was playing and then failed (server gone, network lost).
+  /// Returns false only if the station was dropped as unplayable, so the
+  /// caller can tell the user. A pinned station keeps its row.
+  Future<bool> _registerPlaybackFailure(RadioStation station) async {
+    if (station.isPinned) {
+      await _store.markUnavailable(station);
+      return false;
+    }
+    await _dropStation(station);
+    return true;
+  }
+
   Future<void> _handleStreamFailure(Object error) async {
     final RadioStation? station = currentStation.value;
     if (station == null) return;
@@ -347,8 +376,9 @@ class RadioController extends GetxController implements RadioPlayback {
     currentStation.value = null;
     isPlaying.value = false;
     playbackError.value = error.toString();
+    playbackErrorPinned.value = station.isPinned;
     RadioMediaBridge.notify();
-    await _dropStation(station);
+    await _registerPlaybackFailure(station);
   }
 
   @override

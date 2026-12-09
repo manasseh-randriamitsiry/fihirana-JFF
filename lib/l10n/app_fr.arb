@@ -1216,6 +1216,7 @@
   "couldNotLoadRadio": "Impossible de charger les stations de radio",
   "noGospelStations": "Aucune station évangélique trouvée",
   "couldNotPlayRadio": "Impossible de lire cette station",
+  "stationNotBroadcasting": "Cette station n\u2019émet pas en ce moment. Réessayez plus tard.",
   "stopRadio": "Arrêter la radio",
   "searchRadioHint": "Rechercher une station",
   "noRadioMatches": "Aucune station ne correspond à votre recherche",
