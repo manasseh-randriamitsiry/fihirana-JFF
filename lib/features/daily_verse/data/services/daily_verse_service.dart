@@ -231,8 +231,10 @@ class DailyVerseService implements IDailyVerseService {
     // no scheduled verse at all.
     final verse = await getVerseOfTheDay();
 
-    // Cancel existing notifications first
-    await cancelDailyNotifications();
+    // Only the reminder is replaced. Cancelling everything here also deleted
+    // the stored time, so a failed re-arm left the feature silently off for
+    // good, and the lock screen verse disappeared until the next launch.
+    await DailyVerseNotificationBuilder.cancelDailyVerseNotifications();
 
     // Create notification
     await DailyVerseNotificationBuilder.scheduleDailyVerse(

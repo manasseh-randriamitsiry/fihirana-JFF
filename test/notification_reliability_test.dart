@@ -102,6 +102,15 @@ void main() {
       expect(schedule.preciseAlarm, isTrue);
     });
 
+    test('can drop precision when the phone refuses exact alarms', () {
+      final schedule = DailyVerseNotificationBuilder.dailySchedule(7, 45,
+          precise: false);
+
+      expect(schedule.preciseAlarm, isFalse);
+      expect(schedule.repeats, isTrue);
+      expect(schedule.allowWhileIdle, isTrue);
+    });
+
     test('names its time zone so a trip does not move the verse', () {
       final schedule = DailyVerseNotificationBuilder.dailySchedule(20, 15);
 
