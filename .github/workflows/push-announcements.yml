@@ -1,0 +1,31 @@
+name: Push announcements
+
+# Sends an FCM push for each new announcement, so phones get the admin message
+# while the app is closed. GitHub Actions replaces Cloud Functions here because
+# Cloud Functions needs the paid Blaze plan.
+
+on:
+  schedule:
+    # GitHub runs cron jobs at least five minutes apart.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: push-announcements
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Send new announcements
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tool/send_announcement_push.js

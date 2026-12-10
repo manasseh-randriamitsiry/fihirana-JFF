@@ -125,6 +125,16 @@
         <meta-data
           android:name="flutterEmbedding"
           android:value="2" />
+
+        <!-- A push that arrives while the app is closed is drawn by the
+             system, not by the app. It must use the same channel as the
+             in-app announcement, or it would arrive silent on Android 8+. -->
+        <meta-data
+          android:name="com.google.firebase.messaging.default_notification_channel_id"
+          android:value="announcement_channel" />
+        <meta-data
+          android:name="com.google.firebase.messaging.default_notification_icon"
+          android:resource="@mipmap/ic_launcher" />
     </application>
 
     <queries>

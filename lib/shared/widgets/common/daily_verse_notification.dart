@@ -34,10 +34,23 @@ class DailyVerseNotificationBuilder {
       },
     );
 
-    await AwesomeNotifications().createNotification(
-      content: content,
-      schedule: dailySchedule(hour, minute),
-    );
+    try {
+      await AwesomeNotifications().createNotification(
+        content: content,
+        schedule: dailySchedule(hour, minute),
+      );
+    } catch (error) {
+      // Android 12+ refuses exact alarms until the user grants them, and the
+      // plugin then throws instead of scheduling. A verse that may be a few
+      // minutes late is better than a verse that never arrives.
+      if (kDebugMode) {
+        print('Daily verse: exact alarm refused ($error), retrying unpinned');
+      }
+      await AwesomeNotifications().createNotification(
+        content: content,
+        schedule: dailySchedule(hour, minute, precise: false),
+      );
+    }
   }
 
   /// The daily verse alarm, deliberately repeating instead of one-shot.
@@ -49,14 +62,15 @@ class DailyVerseNotificationBuilder {
   /// what the exact-alarm and Doze checks in [NotificationReliability] exist
   /// to surface to the user.
   @visibleForTesting
-  static NotificationCalendar dailySchedule(int hour, int minute) {
+  static NotificationCalendar dailySchedule(int hour, int minute,
+      {bool precise = true}) {
     return NotificationCalendar(
       hour: hour,
       minute: minute,
       second: 0,
       repeats: true,
       allowWhileIdle: true,
-      preciseAlarm: true,
+      preciseAlarm: precise,
     );
   }
 

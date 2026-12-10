@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fihirana/features/announcement/domain/entities/announcement.dart';
+import 'package:fihirana/features/announcement/data/services/seen_announcements.dart';
 import 'package:fihirana/shared/widgets/common/announcement_notification.dart';
 import 'package:fihirana/core/utils/snackbar_utility.dart';
 import 'package:fihirana/features/announcement/domain/repositories/i_announcement_service.dart';
@@ -9,19 +10,10 @@ import 'package:fihirana/features/announcement/domain/repositories/i_announcemen
 class AnnouncementService implements IAnnouncementService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  static const String _lastSeenKey = 'last_seen_announcements';
+  Future<Set<String>> _getSeenAnnouncements() => SeenAnnouncements.read();
 
-  Future<Set<String>> _getSeenAnnouncements() async {
-    final prefs = await SharedPreferences.getInstance();
-    return Set<String>.from(prefs.getStringList(_lastSeenKey) ?? []);
-  }
-
-  Future<void> _markAnnouncementAsSeen(String id) async {
-    final prefs = await SharedPreferences.getInstance();
-    final seen = await _getSeenAnnouncements();
-    seen.add(id);
-    await prefs.setStringList(_lastSeenKey, seen.toList());
-  }
+  Future<void> _markAnnouncementAsSeen(String id) =>
+      SeenAnnouncements.markSeen(id);
 
   @override
   Future<void> checkNewAnnouncements() async {
@@ -170,7 +162,7 @@ class AnnouncementService implements IAnnouncementService {
   @override
   Future<void> clearSeenAnnouncements() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_lastSeenKey);
+    await SeenAnnouncements.clear();
     // Dropping the list is only useful if the announcements come back, and the
     // check refuses to run inside its own minute window.
     await prefs.remove('last_announcement_check');
