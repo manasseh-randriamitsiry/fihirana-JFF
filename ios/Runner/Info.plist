@@ -45,6 +45,11 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- iOS opens the app for a push only when this mode is declared. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 <key>NSMicrophoneUsageDescription</key>
 	<string>Fihirana needs access to your microphone to record your singing. Recordings are stored locally on your device. You can optionally back them up to your Google account.</string>
 	<key>NSContactsUsageDescription</key>

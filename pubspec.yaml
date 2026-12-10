@@ -30,6 +30,7 @@ dependencies:
   cloud_firestore: ^5.0.0
   firebase_auth: ^5.0.0
   firebase_crashlytics: ^4.0.0
+  firebase_messaging: ^15.1.6
   flutter_launcher_icons: ^0.13.1
   cached_network_image: ^3.3.0
   local_auth: ^2.1.7

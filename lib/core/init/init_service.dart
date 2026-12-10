@@ -21,6 +21,7 @@ import 'package:fihirana/core/utils/firebase_sync_service.dart';
 import 'package:fihirana/features/hymn/data/services/hymn_service.dart';
 import 'package:fihirana/features/audio/data/services/local_audio_service.dart';
 import 'package:fihirana/core/utils/notification_service.dart';
+import 'package:fihirana/core/utils/push_notification_service.dart';
 import 'package:fihirana/core/utils/deep_link_service.dart';
 import 'package:fihirana/core/utils/version_check_service.dart';
 import 'package:fihirana/core/init/lazy_service_manager.dart';
@@ -44,6 +45,10 @@ class InitService {
     // Setup listeners for notification actions (e.g., audio player controls)
     // Note: Permission request is now handled in the welcome page during onboarding
     NotificationService.setupNotificationListeners();
+
+    // Push reaches a closed phone; the local channels above only reach a
+    // running one. A failure here must not stop the app from starting.
+    await PushNotificationService.initialize();
   }
 
   /// Initialize critical controllers needed for app startup
