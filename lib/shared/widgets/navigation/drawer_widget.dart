@@ -419,6 +419,15 @@ class DrawerWidgetState extends State<DrawerWidget>
                       isActive: currentRoute == '/radio',
                       onTap: () => Get.toNamed('/radio'),
                     ),
+                    // The memory games are French-only by request, so their
+                    // label is a literal and not an l10n key.
+                    _buildDrawerItem(
+                      context: context,
+                      icon: Icons.extension_rounded,
+                      title: 'Jeux bibliques',
+                      isActive: currentRoute == '/games',
+                      onTap: () => Get.toNamed('/games'),
+                    ),
                     _buildSectionHeader(context, l10n.personal),
                     _buildDrawerItem(
                       context: context,

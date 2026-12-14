@@ -16,6 +16,7 @@ import 'package:fihirana/features/daily_verse/presentation/pages/daily_verse_set
 import 'package:fihirana/features/settings/presentation/pages/settings_screen.dart';
 import 'package:fihirana/features/contact/presentation/pages/contact_list_screen.dart';
 import 'package:fihirana/features/radio/presentation/pages/radio_screen.dart';
+import 'package:fihirana/features/games/presentation/pages/games_home_screen.dart';
 
 /// Centralized route definitions for the application
 class AppRouter {
@@ -51,6 +52,7 @@ class AppRouter {
       GetPage(name: '/about', page: () => const AboutScreen()),
       GetPage(name: '/contacts', page: () => const ContactListScreen()),
       GetPage(name: '/radio', page: () => const RadioScreen()),
+      GetPage(name: '/games', page: () => const GamesHomeScreen()),
     ];
   }
 }
