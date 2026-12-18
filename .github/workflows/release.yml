@@ -81,14 +81,6 @@ jobs:
           cache: true
 
       # ----------------------
-      # Set up Shorebird (code push)
-      # ----------------------
-      - name: Setup Shorebird
-        uses: shorebirdtech/setup-shorebird@v1
-        with:
-          cache: true
-
-      # ----------------------
       # Check Flutter version
       # ----------------------
       - name: Flutter version
@@ -257,6 +249,19 @@ jobs:
           cat CHANGELOG.md
 
 # ----------------------
+      # Set up Shorebird (code push)
+      #
+      # This runs after every `flutter`/`dart` step on purpose: setup-shorebird puts
+      # its own `flutter` wrapper first on PATH. On the first run that wrapper
+      # prints the shell completion message, and the next `flutter` call fails
+      # with "shorebird flutter path --install printed no Flutter".
+      # ----------------------
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+
+      # ----------------------
       # Build Shorebird release APK
       # ----------------------
       - name: Build Shorebird Release APK

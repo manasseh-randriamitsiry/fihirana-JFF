@@ -54,14 +54,6 @@ jobs:
           cache: true
 
       # ----------------------
-      # Set up Shorebird (code push)
-      # ----------------------
-      - name: Setup Shorebird
-        uses: shorebirdtech/setup-shorebird@v1
-        with:
-          cache: true
-
-      # ----------------------
       # Install dependencies
       # ----------------------
       - name: Get dependencies
@@ -86,6 +78,18 @@ jobs:
           mkdir -p android/app android/app/src/release
           echo "${{ secrets.GOOGLE_JSON_BASE64 }}" | base64 --decode > android/app/google-services.json
           cp android/app/google-services.json android/app/src/release/google-services.json
+
+      # ----------------------
+      # Set up Shorebird (code push)
+      #
+      # Keep this after every `flutter`/`dart` step: setup-shorebird puts its own
+      # `flutter` wrapper first on PATH, and its first run prints a completion
+      # message that makes the next `flutter` call fail.
+      # ----------------------
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
 
       # ----------------------
       # Create and publish the patch
