@@ -5,6 +5,18 @@ on:
     branches:
       - 'master'
       - 'develop'
+    # A new release is built only when something that a Shorebird patch
+    # cannot carry changes: native code, plugins, config, Flutter files,
+    # assets or fonts. Dart-only changes in lib/ are shipped with the
+    # "Shorebird Patch" workflow instead.
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'shorebird.yaml'
+      - 'assets/**'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -66,6 +78,14 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.35.7'
+          cache: true
+
+      # ----------------------
+      # Set up Shorebird (code push)
+      # ----------------------
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
           cache: true
 
       # ----------------------
@@ -237,22 +257,17 @@ jobs:
           cat CHANGELOG.md
 
 # ----------------------
-      # Build Flutter APKs
+      # Build Shorebird release APK
       # ----------------------
-      - name: Build APKs
+      - name: Build Shorebird Release APK
         working-directory: .
         run: |
-          echo "Building APKs for all architectures..."
-          
-          # Build APK for all architectures (arm64-v8a, armeabi-v7a, x86_64)
-          flutter build apk --release --split-per-abi
-          
-          # Build universal APK
-          flutter build apk --release
-          
-          echo "APKs built successfully"
+          echo "Building Shorebird release APK..."
+          shorebird release android --artifact apk
+          echo "APK built successfully"
           ls -la build/app/outputs/flutter-apk/
         env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}

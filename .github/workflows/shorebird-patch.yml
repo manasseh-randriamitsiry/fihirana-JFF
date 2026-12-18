@@ -1,0 +1,102 @@
+name: Shorebird Patch
+
+# Pushes a Dart code update to users of an existing Shorebird release.
+# Only Dart changes can be patched. Native code, build files, Flutter version
+# changes and new fonts need a new release (a push to master).
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Release version to patch (for example 1.0.64), or "latest"'
+        required: true
+        default: 'latest'
+      track:
+        description: 'Track to publish the patch to'
+        required: true
+        default: 'stable'
+        type: choice
+        options:
+          - stable
+          - beta
+          - staging
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    name: Shorebird Patch (Android)
+    runs-on: ubuntu-latest
+
+    steps:
+      # ----------------------
+      # Checkout code
+      # ----------------------
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # ----------------------
+      # Set up Java (same as the release workflow)
+      # ----------------------
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      # ----------------------
+      # Set up Flutter (same version as the release)
+      # ----------------------
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.35.7'
+          cache: true
+
+      # ----------------------
+      # Set up Shorebird (code push)
+      # ----------------------
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+
+      # ----------------------
+      # Install dependencies
+      # ----------------------
+      - name: Get dependencies
+        run: flutter pub get
+
+      # ----------------------
+      # Setup Keystore
+      # ----------------------
+      - name: Setup Keystore
+        run: |
+          python -c "import base64; open('android/app/fihirana.jks','wb').write(base64.b64decode('${{ secrets.KEYSTORE_BASE64 }}'))"
+          if [ ! -f "android/app/fihirana.jks" ]; then
+            echo 'Keystore file was not created'
+            exit 1
+          fi
+
+      # ----------------------
+      # Setup Google Services JSON (Firebase)
+      # ----------------------
+      - name: Setup Google Services JSON
+        run: |
+          mkdir -p android/app android/app/src/release
+          echo "${{ secrets.GOOGLE_JSON_BASE64 }}" | base64 --decode > android/app/google-services.json
+          cp android/app/google-services.json android/app/src/release/google-services.json
+
+      # ----------------------
+      # Create and publish the patch
+      # ----------------------
+      - name: Build Shorebird Patch
+        run: |
+          shorebird patch android \
+            --release-version="${{ inputs.release_version }}" \
+            --track="${{ inputs.track }}"
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
