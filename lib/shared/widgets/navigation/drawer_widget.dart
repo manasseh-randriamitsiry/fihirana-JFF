@@ -4,7 +4,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -101,10 +100,28 @@ class DrawerWidgetState extends State<DrawerWidget>
     });
   }
 
-  void _updateCurrentUser() async {
+  Future<void> _updateCurrentUser() async {
+    // The Firebase session is what makes an account signed in. Show it at
+    // once, before the Google account is looked up: on a cold start the
+    // silent Google sign-in can be slow or fail, and the drawer must not look
+    // signed out while it waits.
+    final signedIn = _firebaseAuth.currentUser != null;
+    if (mounted) {
+      setState(() {
+        _isAuthenticated = signedIn;
+      });
+    }
+    if (!signedIn) return;
+
     GoogleSignInAccount? account = _googleSignIn?.currentUser;
-    if (account == null && _firebaseAuth.currentUser != null) {
-      account = await _googleSignIn?.signInSilently();
+    if (account == null) {
+      try {
+        account = await _googleSignIn?.signInSilently();
+      } catch (e) {
+        if (kDebugMode) {
+          print('Drawer: silent Google sign-in failed: $e');
+        }
+      }
     }
     if (mounted) {
       setState(() {
@@ -130,18 +147,19 @@ class DrawerWidgetState extends State<DrawerWidget>
       await _userController.setUsername(username);
       _userController.setAuthenticated(true);
 
-      _updateCurrentUser();
+      await _updateCurrentUser();
 
       if (mounted) {
         final l10n = AppLocalizations.of(context);
+        // Do not restart the app here. Phoenix.rebirth leaves the phone drawer
+        // stuck open on top of the screen. The drawer already listens to the
+        // Firebase session, so it redraws itself in the signed-in state.
         Get.snackbar(
           l10n.welcome,
           l10n.signedInSuccessfully,
           backgroundColor: Theme.of(context).colorScheme.primaryContainer,
           colorText: Theme.of(context).colorScheme.onPrimaryContainer,
         );
-
-        Phoenix.rebirth(context);
       }
     } catch (e) {
       if (kDebugMode) {

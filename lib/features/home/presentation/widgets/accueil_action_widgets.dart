@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:fihirana/app/theme/color_controller.dart';
 import 'package:fihirana/shared/widgets/common/localization_extension.dart';
 import 'package:fihirana/core/design_system/components/app_controls.dart';
 
@@ -19,9 +16,6 @@ class UpdateButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorController = Get.find<ColorController>();
-    final iconColor = colorController.iconColor.value;
-
     if (!updateAvailable) {
       return const SizedBox.shrink();
     }
@@ -30,7 +24,6 @@ class UpdateButtonWidget extends StatelessWidget {
       key: const ValueKey('update_button'),
       icon: Icons.system_update,
       isLoading: isDownloading,
-      foregroundColor: iconColor,
       onPressed: onPressed,
       tooltip: context.translate((l) => l.updateAvailable),
     );
@@ -51,17 +44,11 @@ class NowPlayingButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorController = Get.find<ColorController>();
-    final iconColor = colorController.iconColor.value;
-
     if (currentHymnId.isEmpty) {
-      return IconButton(
+      return AppIconButton(
         key: const ValueKey('play_first_button'),
-        icon: Icon(Icons.play_circle_outline, color: iconColor),
-        onPressed: () {
-          HapticFeedback.lightImpact();
-          onPressed();
-        },
+        icon: Icons.play_circle_outline,
+        onPressed: onPressed,
         tooltip: context.translate((l) => l.playFirstHymn),
       );
     }
@@ -69,7 +56,6 @@ class NowPlayingButtonWidget extends StatelessWidget {
     return AppIconButton(
       key: const ValueKey('now_playing_button'),
       icon: isPlaying ? Icons.play_circle_filled : Icons.play_circle_outline,
-      foregroundColor: iconColor,
       onPressed: onPressed,
       tooltip: context.translate((l) => l.nowPlaying),
     );
