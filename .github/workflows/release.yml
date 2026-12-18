@@ -5,6 +5,18 @@ on:
     branches:
       - 'master'
       - 'develop'
+    # A new release is built only when something that a Shorebird patch
+    # cannot carry changes: native code, plugins, config, Flutter files,
+    # assets or fonts. Dart-only changes in lib/ are shipped with the
+    # "Shorebird Patch" workflow instead.
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'shorebird.yaml'
+      - 'assets/**'
+  workflow_dispatch:
 
 permissions:
   contents: write

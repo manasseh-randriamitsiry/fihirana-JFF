@@ -68,22 +68,27 @@ workflow.
 ### Release
 
 `.github/workflows/release.yml` runs `shorebird release android --artifact apk`
-when code lands on `master` or `develop`, then attaches the APK to the GitHub
-release. Each release has the `version` from `pubspec.yaml`. It is the base for
-future patches.
+and attaches the APK to the GitHub release. It runs on a push to `master` or
+`develop` only when these paths change: `android/`, `ios/`, `pubspec.yaml`,
+`pubspec.lock`, `shorebird.yaml` or `assets/`. You can also start it by hand
+(**Actions → Create Release → Run workflow**). Each release has the `version`
+from `pubspec.yaml`. It is the base for future patches.
+
+A push that changes only Dart files in `lib/` does not create a release and does
+not bump the version.
 
 ### Patch
 
 For a Dart code change (bug fix, screen, text, logic):
 
-1. Keep the same `version` in `pubspec.yaml` as the release you want to patch.
-2. Push the change on a branch, for example `fix/typo`.
-3. In GitHub, open **Actions → Shorebird Patch → Run workflow**. Pick the
+1. Push the change to `master` (or a branch). The version in `pubspec.yaml`
+   stays the same, so no new release runs.
+2. In GitHub, open **Actions → Shorebird Patch → Run workflow**. Pick the
    branch, the release version (or `latest`), and the track (`stable`).
 
 Users get the patch the next time they open the app. The release version does
-not change. Do not push a patch commit to `master`: the release workflow bumps
-the version and builds a new release.
+not change. Do not run the release workflow for a Dart-only change, and do not
+change `version` in `pubspec.yaml` for a patch.
 
 ### Release vs patch
 
