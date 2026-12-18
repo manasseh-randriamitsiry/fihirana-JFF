@@ -69,6 +69,14 @@ jobs:
           cache: true
 
       # ----------------------
+      # Set up Shorebird (code push)
+      # ----------------------
+      - name: Setup Shorebird
+        uses: shorebirdtech/setup-shorebird@v1
+        with:
+          cache: true
+
+      # ----------------------
       # Check Flutter version
       # ----------------------
       - name: Flutter version
@@ -237,22 +245,17 @@ jobs:
           cat CHANGELOG.md
 
 # ----------------------
-      # Build Flutter APKs
+      # Build Shorebird release APK
       # ----------------------
-      - name: Build APKs
+      - name: Build Shorebird Release APK
         working-directory: .
         run: |
-          echo "Building APKs for all architectures..."
-          
-          # Build APK for all architectures (arm64-v8a, armeabi-v7a, x86_64)
-          flutter build apk --release --split-per-abi
-          
-          # Build universal APK
-          flutter build apk --release
-          
-          echo "APKs built successfully"
+          echo "Building Shorebird release APK..."
+          shorebird release android --artifact apk
+          echo "APK built successfully"
           ls -la build/app/outputs/flutter-apk/
         env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
