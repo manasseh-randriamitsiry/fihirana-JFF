@@ -32,6 +32,43 @@ flutter build apk          # Android, build/app/outputs/flutter-apk/app-release.
 flutter build ios --release
 ```
 
+## Shorebird code push
+
+The app uses [Shorebird](https://shorebird.dev) for over-the-air Dart code
+updates. This lets you ship a fix to Dart code without a new store review for
+Android and iOS.
+
+- Console: <https://console.shorebird.dev/orgs/66325/apps>
+- App ID: `29c4d336-cb04-40b0-8c4f-dfe24ba59ada` (stored in `shorebird.yaml`)
+
+The `shorebird.yaml` file is bundled as an asset from `pubspec.yaml`. It holds
+the app ID only and is safe to commit.
+
+Install the Shorebird CLI and sign in once on your machine:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/shorebirdtech/install/main/install.sh | sh
+export PATH="$HOME/.shorebird/bin:$PATH"   # add this line to ~/.zshrc
+shorebird login
+shorebird doctor                          # check the setup
+```
+
+Use Shorebird commands instead of `flutter build` for store builds and updates:
+
+```bash
+shorebird release android          # first store release with Shorebird
+shorebird release ios
+shorebird patch android            # push Dart code changes to the current release
+shorebird patch ios
+shorebird preview android          # run the latest release on a device
+```
+
+A release is needed before any patch. Patches apply to Dart code only; changes
+to native code, assets or plugins need a new release. Read the docs at
+<https://docs.shorebird.dev>.
+
+## Firebase
+
 Firebase backs sync, sign-in and crash reporting (`cloud_firestore`,
 `firebase_auth`, `firebase_crashlytics`). The config files are gitignored: for
 Android, place your own `android/app/google-services.json`, and for iOS your own
